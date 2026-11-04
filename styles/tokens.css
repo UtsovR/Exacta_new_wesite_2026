@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light;
+
+  --color-primary: #090f60;
+  --color-accent: #f4e600;
+  --color-background: #f5f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f8f3;
+  --color-text: #111111;
+  --color-muted: #6d6d72;
+  --color-border: #d9d9d4;
+  --color-ink: #090a12;
+
+  --color-brand-navy: #090f60;
+  --color-brand-yellow: #f4e600;
+  --color-brand-ivory: #f5f4ef;
+  --color-brand-ink: #090a12;
+  --color-brand-white: #ffffff;
+  --color-brand-grey: #6d6d72;
+  --color-brand-border: #d9d9d4;
+  --color-signal-blue: #2165f5;
+  --color-warm-coral: #ff5a45;
+  --color-soft-lavender: #b9aeff;
+  --color-aqua: #65dcd1;
+
+  --font-display:
+    "Space Grotesk", "Arial Narrow", Arial,
+    sans-serif;
+  --font-body: Manrope, Inter, Arial, Helvetica, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --text-label: 0.75rem;
+  --text-nav: 0.875rem;
+  --text-body: 1rem;
+  --text-body-large: 1.125rem;
+  --text-card-title: 1.5rem;
+  --text-section-heading: 2.125rem;
+  --text-page-title: 2.625rem;
+  --text-hero: 3rem;
+  --text-stat: 2.625rem;
+
+  --leading-label: 1.2;
+  --leading-tight: 0.98;
+  --leading-heading: 1.05;
+  --leading-body: 1.7;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+
+  --page-gutter: 1.125rem;
+  --grid-gutter: 1rem;
+  --container-page: 85rem;
+  --container-wide: 100rem;
+  --container-readable: 46rem;
+
+  --radius-small: 0.5rem;
+  --radius-medium: 1rem;
+  --radius-large: 1.75rem;
+  --radius-media: 1.75rem;
+  --radius-pill: 999px;
+  --radius-card: 0.5rem;
+
+  --shadow-soft: 0 1rem 3rem rgb(9 10 18 / 8%);
+  --shadow-focus: 0 0 0 0.25rem rgb(244 230 0 / 32%);
+
+  --focus-ring-color: var(--color-accent);
+  --focus-ring-size: 0.1875rem;
+  --focus-ring-offset: 0.25rem;
+
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-label: 0.8125rem;
+    --text-nav: 0.9375rem;
+    --text-body: 1.0625rem;
+    --text-body-large: 1.25rem;
+    --text-card-title: 1.75rem;
+    --text-section-heading: 3.375rem;
+    --text-page-title: 4.5rem;
+    --text-hero: 5.5rem;
+    --text-stat: 4.375rem;
+
+    --page-gutter: 2rem;
+    --grid-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --text-card-title: 2rem;
+    --text-section-heading: 4.25rem;
+    --text-page-title: 5.5rem;
+    --text-hero: 7rem;
+    --text-stat: 5.5rem;
+
+    --page-gutter: 4rem;
+    --grid-gutter: 2rem;
+  }
+}
+
+@theme {
+  --color-exacta-navy: #090f60;
+  --color-exacta-yellow: #f4e600;
+  --color-exacta-ivory: #f5f4ef;
+  --color-exacta-ink: #090a12;
+  --color-exacta-white: #ffffff;
+  --color-exacta-text: #111111;
+  --color-exacta-muted: #6d6d72;
+  --color-exacta-border: #d9d9d4;
+  --color-exacta-signal-blue: #2165f5;
+  --color-exacta-coral: #ff5a45;
+  --color-exacta-lavender: #b9aeff;
+  --color-exacta-aqua: #65dcd1;
+
+  --font-exacta-display: var(--font-display);
+  --font-exacta-body: var(--font-body);
+
+  --radius-exacta-small: 0.5rem;
+  --radius-exacta-medium: 1rem;
+  --radius-exacta-large: 1.75rem;
+  --radius-exacta-card: 0.5rem;
+  --radius-exacta-pill: 999px;
+}
