@@ -1,5 +1,5 @@
 import type { PortfolioAsset } from "@/features/portfolio";
-import { OptimizedImage, OptimizedVideo } from "@/components/public";
+import { OptimizedImage, OptimizedVideo } from "@/components/public/OptimizedMedia";
 
 export type PortfolioMediaFrameProps = {
   asset: PortfolioAsset;

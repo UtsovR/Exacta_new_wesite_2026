@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FinalPageCta, InternalSection, PageHero } from "@/components/public/internal";
 import { StaticPageJsonLd } from "@/components/seo";
 import {
@@ -10,6 +11,7 @@ import {
   processAssuranceNotes
 } from "@/features/public-content";
 import { createPageMetadata } from "@/lib/seo";
+import processWorkflowImage from "@/image_assets/process-workflow.webp";
 
 export const metadata = createPageMetadata("process");
 
@@ -23,6 +25,15 @@ export default function ProcessPage() {
           visible for clients at every stage.
         </p>
       </PageHero>
+      <figure className="editorial-visual exacta-container">
+        <Image
+          alt="A structured seven-stage digital project workflow from discovery to reporting"
+          fill
+          priority
+          sizes="(min-width: 80rem) 75rem, calc(100vw - 2rem)"
+          src={processWorkflowImage}
+        />
+      </figure>
       <ProcessDetailTimeline steps={detailedProcessSteps} />
       <DeliverableDetailTabs groups={deliverableGroups} />
       <InternalSection

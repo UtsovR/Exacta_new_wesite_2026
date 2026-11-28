@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ActionLink } from "@/components/ui";
 import { ArrowRight } from "@/components/ui/icons";
 import { StaticPageJsonLd } from "@/components/seo";
@@ -9,6 +10,7 @@ import {
 } from "@/components/public/internal";
 import { companyOverview } from "@/features/public-content";
 import { createPageMetadata } from "@/lib/seo";
+import aboutCollaborationImage from "@/image_assets/about-collaboration.webp";
 
 export const metadata = createPageMetadata("about");
 
@@ -23,6 +25,15 @@ export default function AboutPage() {
       >
         <p>{companyOverview.overview}</p>
       </PageHero>
+      <figure className="editorial-visual exacta-container">
+        <Image
+          alt="A multidisciplinary digital team collaborating on strategy, design and production"
+          fill
+          priority
+          sizes="(min-width: 80rem) 75rem, calc(100vw - 2rem)"
+          src={aboutCollaborationImage}
+        />
+      </figure>
       <InternalSection
         description={companyOverview.difference}
         eyebrow="What makes Exacta different"
@@ -49,9 +60,6 @@ export default function AboutPage() {
         title="Only approved facts will be published."
       >
         <div className="internal-action-row">
-          <ActionLink href="/team" trailingIcon={<ArrowRight />} variant="secondary">
-            Meet Our Team
-          </ActionLink>
           <ActionLink href="/directors-desk" trailingIcon={<ArrowRight />} variant="secondary">
             Director&apos;s Desk
           </ActionLink>

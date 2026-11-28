@@ -9,7 +9,6 @@ export const primaryNavigation: NavigationLink[] = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Our Work" },
   { href: "/process", label: "Our Process" },
-  { href: "/team", label: "Team" },
   { href: "/feedback", label: "Feedback" },
   { href: "/contact", label: "Contact" }
 ];

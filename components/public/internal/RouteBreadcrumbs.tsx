@@ -14,7 +14,6 @@ const routeLabels: Record<string, string> = {
   "privacy-policy": "Privacy Policy",
   "process": "Our Process",
   "services": "Services",
-  "team": "Team",
   "terms-and-conditions": "Terms and Conditions",
   "work": "Our Work"
 };

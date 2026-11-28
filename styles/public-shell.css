@@ -66,12 +66,6 @@ body.has-open-mobile-menu {
   text-decoration: none;
 }
 
-.exacta-logo {
-  display: block;
-  inline-size: clamp(7.5rem, 12vw, 9.5rem);
-  block-size: auto;
-}
-
 .brand-mark--compact .exacta-logo {
   inline-size: 7rem;
 }

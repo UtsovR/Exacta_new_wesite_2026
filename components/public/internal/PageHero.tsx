@@ -1,3 +1,4 @@
+import "@/styles/internal-pages.css";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui";
 

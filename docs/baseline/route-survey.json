@@ -1,0 +1,384 @@
+{
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    430,
+    480,
+    600,
+    768,
+    820,
+    1024,
+    1280,
+    1366,
+    1440,
+    1536,
+    1920,
+    2560,
+    3440,
+    3840
+  ],
+  "rows": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Digital Marketing and Web Development Agency in Kolkata | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "title": "About Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/about",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "title": "Digital Marketing and Web Development Services | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/work",
+      "status": 200,
+      "title": "Selected Work and Portfolio | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/work",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/case-studies",
+      "status": 200,
+      "title": "Case Studies | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/case-studies",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/process",
+      "status": 200,
+      "title": "Work Process and Deliverables | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/process",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/directors-desk",
+      "status": 200,
+      "title": "Director's Desk - Priyanka Arya | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/directors-desk",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/feedback",
+      "status": 200,
+      "title": "Client Feedback and Reviews | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/feedback",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "title": "Contact Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/contact",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/get-in-touch",
+      "status": 200,
+      "title": "Get in Touch for a Project | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/get-in-touch",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/privacy-policy",
+      "status": 200,
+      "title": "Privacy Policy | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/privacy-policy",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/terms-and-conditions",
+      "status": 200,
+      "title": "Terms and Conditions | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/terms-and-conditions",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/social-media-marketing",
+      "status": 200,
+      "title": "Social Media Marketing and Management | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/social-media-marketing",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/google-business-profile",
+      "status": 200,
+      "title": "Google Business Profile Creation and Management | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/google-business-profile",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/local-ranking",
+      "status": 200,
+      "title": "Google Local Ranking | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/local-ranking",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/google-ads",
+      "status": 200,
+      "title": "Google Ads | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/google-ads",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/meta-ads",
+      "status": 200,
+      "title": "Meta Ads | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/meta-ads",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/graphic-design",
+      "status": 200,
+      "title": "Professional Graphic Design | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/graphic-design",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/videography",
+      "status": 200,
+      "title": "Professional Videography | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/videography",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/services/web-development",
+      "status": 200,
+      "title": "Website Design, Development, Maintenance and SEO | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/services/web-development",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/case-studies/website-transformation",
+      "status": 200,
+      "title": "Website transformation case study | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/case-studies/website-transformation",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/case-studies/monthly-content-campaign",
+      "status": 200,
+      "title": "Monthly content campaign | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/case-studies/monthly-content-campaign",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/case-studies/promotional-asset-suite",
+      "status": 200,
+      "title": "Promotional asset suite | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/case-studies/promotional-asset-suite",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/case-studies/local-profile-visibility",
+      "status": 200,
+      "title": "Local profile visibility | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/case-studies/local-profile-visibility",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    },
+    {
+      "route": "/admin/login",
+      "status": 200,
+      "title": "Digital Marketing and Web Development Agency in Kolkata | Exacta Web Solution",
+      "h1": 1,
+      "main": 1,
+      "canonical": "http://localhost:3000/",
+      "noindex": "",
+      "badAlt": 0,
+      "jsonLd": true,
+      "overflow": []
+    }
+  ],
+  "statusChecks": [
+    {
+      "route": "/team",
+      "status": 404,
+      "redirect": null,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "route": "/not-an-exacta-page",
+      "status": 404,
+      "redirect": null,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "route": "/admin/dashboard",
+      "status": 307,
+      "redirect": "/admin/login",
+      "cache": null
+    },
+    {
+      "route": "/admin/enquiries/export",
+      "status": 307,
+      "redirect": "/admin/login",
+      "cache": null
+    },
+    {
+      "route": "/favicon.ico",
+      "status": 404,
+      "redirect": null,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "redirect": null,
+      "cache": "public, max-age=0, must-revalidate"
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "redirect": null,
+      "cache": "public, max-age=0, must-revalidate"
+    }
+  ],
+  "jsErrors": [],
+  "consoleErrors": [
+    {
+      "route": "/",
+      "error": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "broken": [],
+  "links": 24,
+  "reduced": {
+    "system": true,
+    "heroPlaying": true,
+    "motionLoaded": "false"
+  },
+  "browser": "158.0.8127.37"
+}

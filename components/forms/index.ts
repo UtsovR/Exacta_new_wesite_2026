@@ -1,7 +1,6 @@
 export { Checkbox } from "./Checkbox";
 export type { CheckboxProps } from "./Checkbox";
 export { EnquiryForm } from "./EnquiryForm";
-export type { EnquiryFormProps } from "./EnquiryForm";
 export { FeedbackForm } from "./FeedbackForm";
 export type { FeedbackFormProps } from "./FeedbackForm";
 export { FormField } from "./FormField";

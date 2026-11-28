@@ -1,3 +1,4 @@
+import { OfficeMap } from "@/components/public/OfficeMap";
 import { ActionLink } from "@/components/ui";
 import { ArrowRight, Mail, MapPin } from "@/components/ui/icons";
 import { contactPreview, homeLinks } from "./home-data";
@@ -36,14 +37,7 @@ export function ContactPanel() {
             </ActionLink>
           </div>
         </div>
-        <div className="home-contact__map">
-          <iframe
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=4%2F36A%2C%20Chanditala%20Ln%2C%20Nehru%20Colony%2C%20Regent%20Park%2C%20Tollygunge%2C%20Kolkata%2C%20West%20Bengal%20700040&output=embed"
-            title="Exacta Web Solution office location on Google Maps"
-          />
+        <OfficeMap className="home-contact__map">
           <a
             aria-label="Open Exacta Web Solution location in Google Maps"
             className="home-contact__map-link"
@@ -54,7 +48,7 @@ export function ContactPanel() {
             <MapPin aria-hidden="true" />
             <span>Open in Google Maps</span>
           </a>
-        </div>
+        </OfficeMap>
       </div>
     </section>
   );

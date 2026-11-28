@@ -22,7 +22,6 @@ const requiredSections = [
   "deliverables",
   "work",
   "why-exacta",
-  "team",
   "director",
   "feedback",
   "contact",
@@ -249,7 +248,6 @@ try {
         serviceCards: document.querySelectorAll(".home-service-card").length,
         processSteps: document.querySelectorAll(".home-process-step").length,
         deliverableTabs: document.querySelectorAll(".home-deliverables [role='tab']").length,
-        teamCards: document.querySelectorAll(".home-team-card").length,
         projectCards: document.querySelectorAll(".home-project-card").length,
         ctaCount: document.querySelectorAll('a[href="/get-in-touch"]').length,
         exploreWorkCta: Boolean(secondaryCta),
@@ -259,8 +257,6 @@ try {
           text.includes("100+") &&
           text.includes("150+") &&
           text.includes("50+"),
-        noHoverOnlyTeamInfo: Array.from(document.querySelectorAll(".home-team-card p"))
-          .every((element) => getComputedStyle(element).display !== "none"),
         noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth
       };
     })()`
@@ -273,7 +269,7 @@ try {
     `(() => ({
       noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
       sectionCount: document.querySelectorAll("main [data-section]").length,
-      cardsVisible: Array.from(document.querySelectorAll(".home-service-card, .home-team-card"))
+      cardsVisible: Array.from(document.querySelectorAll(".home-service-card"))
         .every((element) => element.getBoundingClientRect().height > 0)
     }))()`
   );
@@ -307,15 +303,13 @@ try {
       desktop.serviceCards >= 7 &&
       desktop.processSteps >= 7 &&
       desktop.deliverableTabs >= 4 &&
-      desktop.teamCards >= 3 &&
       desktop.projectCards >= 3,
     ctasVisibleAndFocusable:
       desktop.ctaCount >= 2 &&
       desktop.exploreWorkCta &&
       desktop.primaryFocused &&
       desktop.secondaryFocused,
-    metricsPublished: desktop.metricsPublished && mobile.missingListItems >= 8,
-    noEssentialHoverOnlyContent: desktop.noHoverOnlyTeamInfo,
+    metricsPublished: desktop.metricsPublished && mobile.missingListItems >= 6,
     responsiveNoOverflow:
       desktop.noHorizontalOverflow &&
       tablet.noHorizontalOverflow &&

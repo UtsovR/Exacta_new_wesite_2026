@@ -1,20 +1,15 @@
 import { z } from "zod";
 import { normalizeTextInput, truncateText } from "@/lib/security";
-import { services } from "@/features/public-content/services";
+import { serviceOptions } from "@/features/public-content/service-options";
 
 // Avoid Zod's browser-side eval probe under the production CSP.
 z.config({ jitless: true });
 
 const emailSchema = z.string().email("Enter a valid email address.");
 
-const serviceOptions = services.map((service) => ({
-  label: service.title,
-  value: service.slug
-}));
-
 export const feedbackServiceOptions = serviceOptions;
 
-const validServiceSlugs = new Set(serviceOptions.map((service) => service.value));
+const validServiceSlugs = new Set<string>(serviceOptions.map((service) => service.value));
 
 const optionalText = (maxLength: number) =>
   z

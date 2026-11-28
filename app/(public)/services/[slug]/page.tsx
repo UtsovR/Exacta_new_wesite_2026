@@ -8,7 +8,8 @@ import {
   InternalSection,
   PageHero,
   PlaceholderNotice,
-  ServiceSummaryCard
+  ServiceSummaryCard,
+  ServiceVisual
 } from "@/components/public/internal";
 import { getServiceBySlug, services } from "@/features/public-content";
 import { createServiceDetailJsonLd, createServiceMetadata } from "@/lib/seo";
@@ -64,6 +65,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           Enquire About This Service
         </ActionLink>
       </PageHero>
+      <ServiceVisual
+        className="service-detail-visual exacta-container"
+        priority
+        service={service}
+        sizes="(min-width: 80rem) 75rem, calc(100vw - 2rem)"
+      />
       <InternalSection
         description="The service content is intentionally unique to the page and can be expanded after final SEO research."
         eyebrow="Problems solved"

@@ -3,7 +3,6 @@ import type { PortfolioProject } from "@/features/portfolio";
 import {
   contactDetails,
   directorProfile,
-  teamMembers,
   type ServiceDetail
 } from "@/features/public-content";
 import {
@@ -216,27 +215,6 @@ export function createCaseStudyJsonLd(project: PortfolioProject): JsonLdGraph[] 
       url: absoluteUrl(`/case-studies/${project.slug}`)
     }
   ];
-}
-
-export function createTeamPeopleJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: teamMembers.map((member, index) => ({
-      "@type": "ListItem",
-      item: {
-        "@type": "Person",
-        affiliation: {
-          "@id": organizationId
-        },
-        description: member.expertise,
-        jobTitle: member.role,
-        name: member.name
-      },
-      position: index + 1
-    })),
-    name: "Exacta Web Solution team"
-  };
 }
 
 export function createDirectorPersonJsonLd() {

@@ -277,6 +277,7 @@ try {
     feedbackQuery,
     dashboardQuery,
     portfolioExplorer,
+    portfolioFilter,
     packageFile
   ] = await Promise.all([
     readFile(path.join(workspaceRoot, "app", "layout.tsx"), "utf8"),
@@ -313,6 +314,10 @@ try {
       path.join(workspaceRoot, "components", "public", "portfolio", "PortfolioExplorer.tsx"),
       "utf8"
     ),
+    readFile(
+      path.join(workspaceRoot, "components", "public", "portfolio", "PortfolioFilter.tsx"),
+      "utf8"
+    ),
     readFile(path.join(workspaceRoot, "package.json"), "utf8")
   ]);
 
@@ -329,7 +334,9 @@ try {
     buildScriptAvailable: packageFile.includes('"build"') && packageFile.includes('"start"'),
     clientComponentsAudited:
       clientComponentMatches.length === 2 &&
-      portfolioExplorer.includes("useMemo"),
+      !portfolioExplorer.includes('"use client"') &&
+      portfolioFilter.includes('"use client"') &&
+      portfolioFilter.includes("useMemo"),
     cloudinaryModernMedia:
       deliveryFile.includes('"f_auto"') &&
       deliveryFile.includes('"q_auto"') &&

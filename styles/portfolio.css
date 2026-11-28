@@ -273,17 +273,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .portfolio-card--featured {
+  .portfolio-grid > .portfolio-card:first-child {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
   }
 
-  .portfolio-card--featured .portfolio-card__media {
+  .portfolio-grid > .portfolio-card:first-child .portfolio-card__media {
     aspect-ratio: auto;
     min-block-size: 100%;
   }
 
-  .portfolio-card--featured .portfolio-card__content {
+  .portfolio-grid > .portfolio-card:first-child .portfolio-card__content {
     align-content: center;
     padding: var(--space-7);
   }
@@ -314,7 +314,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .portfolio-card--featured {
+  .portfolio-grid > .portfolio-card:first-child {
     grid-column: span 2;
   }
 }

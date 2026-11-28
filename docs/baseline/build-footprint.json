@@ -1,0 +1,152 @@
+{
+  "sha256": "af698cf602575358918638860d194cf559298e60143d1d161f9ebfa1593a15f8",
+  "files": 255,
+  "buildId": "7wMnErXtf5g5RYC99wq3Y",
+  "clientFiles": 26,
+  "routeAssets": [
+    {
+      "route": "/",
+      "js": 12,
+      "rawBytes": 610213,
+      "gzipBytes": 192092
+    },
+    {
+      "route": "/about",
+      "js": 13,
+      "rawBytes": 618765,
+      "gzipBytes": 195291
+    },
+    {
+      "route": "/services",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/work",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    },
+    {
+      "route": "/case-studies",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    },
+    {
+      "route": "/process",
+      "js": 13,
+      "rawBytes": 618732,
+      "gzipBytes": 195253
+    },
+    {
+      "route": "/directors-desk",
+      "js": 13,
+      "rawBytes": 618942,
+      "gzipBytes": 195499
+    },
+    {
+      "route": "/feedback",
+      "js": 15,
+      "rawBytes": 708193,
+      "gzipBytes": 219761
+    },
+    {
+      "route": "/contact",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/get-in-touch",
+      "js": 15,
+      "rawBytes": 725195,
+      "gzipBytes": 226069
+    },
+    {
+      "route": "/privacy-policy",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/terms-and-conditions",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/social-media-marketing",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/google-business-profile",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/local-ranking",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/google-ads",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/meta-ads",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/graphic-design",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/videography",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/services/web-development",
+      "js": 13,
+      "rawBytes": 618398,
+      "gzipBytes": 195205
+    },
+    {
+      "route": "/case-studies/website-transformation",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    },
+    {
+      "route": "/case-studies/monthly-content-campaign",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    },
+    {
+      "route": "/case-studies/promotional-asset-suite",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    },
+    {
+      "route": "/case-studies/local-profile-visibility",
+      "js": 14,
+      "rawBytes": 678174,
+      "gzipBytes": 210404
+    }
+  ]
+}

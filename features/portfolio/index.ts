@@ -1,3 +1,8 @@
+import portfolioContentCampaignImage from "@/image_assets/portfolio-content-campaign.webp";
+import portfolioCreativeProductionImage from "@/image_assets/portfolio-creative-production.webp";
+import portfolioLocalVisibilityImage from "@/image_assets/portfolio-local-visibility.webp";
+import portfolioWebsiteTransformationImage from "@/image_assets/portfolio-website-transformation.webp";
+
 export type PortfolioCategoryId =
   | "website-development"
   | "social-media-management"
@@ -82,9 +87,10 @@ export const portfolioProjects: PortfolioProject[] = [
     clientApproval: "approved",
     clientName: "Client name pending approval",
     cover: {
-      alt: "Placeholder website project cover awaiting approved screenshot",
-      label: "Website cover image pending approval",
-      placeholder: true,
+      alt: "Conceptual responsive website transformation across desktop and mobile",
+      label: "Website transformation concept",
+      placeholder: false,
+      src: portfolioWebsiteTransformationImage.src,
       type: "image"
     },
     deliverables: [
@@ -154,9 +160,10 @@ export const portfolioProjects: PortfolioProject[] = [
     clientApproval: "approved",
     clientName: "Client name pending approval",
     cover: {
-      alt: "Placeholder social campaign cover awaiting approved creative",
-      label: "Campaign creative cover pending approval",
-      placeholder: true,
+      alt: "Conceptual monthly content calendar with varied campaign assets",
+      label: "Monthly content campaign concept",
+      placeholder: false,
+      src: portfolioContentCampaignImage.src,
       type: "image"
     },
     deliverables: [
@@ -232,9 +239,10 @@ export const portfolioProjects: PortfolioProject[] = [
     clientApproval: "approved",
     clientName: "Client name pending approval",
     cover: {
-      alt: "Placeholder creative production cover awaiting approved video still",
-      label: "Creative production cover pending approval",
-      placeholder: true,
+      alt: "Conceptual creative production suite with camera, editing and campaign assets",
+      label: "Creative production concept",
+      placeholder: false,
+      src: portfolioCreativeProductionImage.src,
       type: "image"
     },
     deliverables: [
@@ -310,9 +318,10 @@ export const portfolioProjects: PortfolioProject[] = [
     clientApproval: "approved",
     clientName: "Client name pending approval",
     cover: {
-      alt: "Placeholder Google Business Profile cover awaiting approved screenshot",
-      label: "Business profile cover pending approval",
-      placeholder: true,
+      alt: "Conceptual local business discovery scene with location signals",
+      label: "Local visibility concept",
+      placeholder: false,
+      src: portfolioLocalVisibilityImage.src,
       type: "image"
     },
     deliverables: [

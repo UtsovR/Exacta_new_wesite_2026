@@ -58,6 +58,10 @@ Copy `.env.example` to `.env.local` and fill in values when the relevant phase b
 
 Environment variable shape validation lives in `lib/env.ts`. Public variables are limited to `NEXT_PUBLIC_*` values, while server-only secrets must be read only from server code.
 
+## Public Enquiries
+
+The Get in Touch form validates enquiries in the browser and opens a prefilled WhatsApp conversation. The customer reviews and sends the message in WhatsApp. The website does not save new enquiries through this form. Existing records remain available through the admin enquiry tools.
+
 ## Database
 
 Supabase migration files live in `supabase/migrations/`, with safe placeholder seed data in `supabase/seed.sql`.

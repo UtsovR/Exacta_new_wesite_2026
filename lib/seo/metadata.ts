@@ -18,7 +18,6 @@ export type PublicPageSeoKey =
   | "work"
   | "caseStudies"
   | "process"
-  | "team"
   | "directorsDesk"
   | "feedback"
   | "contact"
@@ -75,13 +74,6 @@ export const publicPageSeo: Record<PublicPageSeoKey, PublicPageSeo> = {
     path: "/process",
     priority: 0.74,
     title: "Work Process and Deliverables"
-  },
-  team: {
-    description:
-      "Meet the Exacta Web Solution team members responsible for technical delivery, social media strategy and content direction.",
-    path: "/team",
-    priority: 0.7,
-    title: "Exacta Team"
   },
   directorsDesk: {
     description:

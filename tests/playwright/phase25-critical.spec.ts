@@ -6,7 +6,6 @@ const publicRoutes = [
   "/services",
   "/work",
   "/process",
-  "/team",
   "/feedback",
   "/contact",
   "/get-in-touch",
@@ -83,11 +82,29 @@ test.describe("Phase 25 release candidate", () => {
   test("public routes, logo home link and contact navigation are stable", async ({
     context
   }) => {
+    await context.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const heading = document.querySelector("main h1");
+        if (heading) {
+          Object.defineProperty(heading, "phase25ServerHeading", { value: true });
+          observer.disconnect();
+        }
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    });
+
     for (const route of publicRoutes) {
       const page = await context.newPage();
       const consoleErrors = watchConsole(page);
 
       await expectPageReady(page, route);
+      await page.waitForFunction(() =>
+        window.__exactaAnalyticsEvents?.some((event) => event.name === "page_view")
+      );
+      const keptServerHeading = await page.locator("main h1").evaluate((heading) =>
+        Object.hasOwn(heading, "phase25ServerHeading")
+      );
+      expect(keptServerHeading, `${route} should retain the server-rendered heading`).toBe(true);
       expect(consoleErrors, `${route} should not emit critical errors`).toEqual([]);
       await page.close();
     }
@@ -115,6 +132,22 @@ test.describe("Phase 25 release candidate", () => {
 
     expect(consoleErrors).toEqual([]);
     await page.close();
+  });
+
+  test("the office map loads as its panel approaches the viewport", async ({ page }) => {
+    const mapRequests: string[] = [];
+    await page.route("https://www.google.com/maps?**", (route) => {
+      mapRequests.push(route.request().url());
+      return route.fulfill({ contentType: "text/html", body: "<title>Office map</title>" });
+    });
+    await page.goto("/");
+    const panel = page.locator(".home-contact__map");
+    await expect(panel.getByRole("link")).toHaveAttribute("href", /maps\.app\.goo\.gl/);
+    await expect(panel.locator("iframe")).toHaveCount(0);
+    expect(mapRequests).toEqual([]);
+    await panel.scrollIntoViewIfNeeded();
+    await expect(panel.locator("iframe")).toHaveAttribute("title", /office location/);
+    await expect.poll(() => mapRequests.length).toBe(1);
   });
 
   test("service pages and portfolio filters load approved content", async ({
@@ -146,42 +179,81 @@ test.describe("Phase 25 release candidate", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("enquiry form handles invalid and valid-shaped submissions safely", async ({
+  test("enquiry validates locally and opens a complete WhatsApp message", async ({
+    context,
     page
   }) => {
     const consoleErrors = watchConsole(page);
-
-    await page.goto("/get-in-touch?utm_source=phase25&utm_medium=e2e");
-    await expect(page.locator("[data-enquiry-form]")).toBeVisible();
-
-    await page.locator("[data-enquiry-submit]").click();
-    await expect(
-      page.locator(".ui-validation-message", { hasText: "Full name" })
-    ).toBeVisible();
-    await expect(
-      page.locator(".ui-validation-message", { hasText: "Consent" })
-    ).toBeVisible();
-
-    await page.getByLabel("Full name").fill("Phase 25 Enquiry Tester");
-    await page.getByLabel("Phone number").fill("+91 98765 43210");
-    await page.getByLabel("Email address").fill("phase25-enquiry@example.com");
-    await page.getByLabel("Required service").selectOption("web-development");
-    await page
-      .getByLabel("Project description")
-      .fill(
-        "This Phase 25 browser test uses valid-shaped data and expects a safe local outcome."
-      );
-    await page.locator('input[name="consent"]').setChecked(true, {
-      force: true
+    const posts: string[] = [];
+    context.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.url());
     });
-    await page.locator("[data-enquiry-submit]").click();
+    await context.route("https://wa.me/**", (route) => route.fulfill({
+      body: "WhatsApp handoff captured",
+      contentType: "text/plain"
+    }));
 
-    const status = page.locator("[data-enquiry-status]");
-    await expect(status).toBeVisible();
-    await expect(status).toContainText(
-      /received|pending Supabase credentials|submitted very recently/i
+    await page.goto("/get-in-touch?utm_source=phase25");
+    const button = page.getByRole("button", { name: "Send Enquiry via WhatsApp" });
+    await button.click();
+    await expect(page.getByText("Full name is required.")).toBeVisible();
+    await expect(page.getByLabel("Full name")).toBeFocused();
+    await expect(page.getByText("Consent is required", { exact: false })).toBeVisible();
+
+    const description = "We need a site with forms & SEO. #launch\nBudget is 50% approved 🚀";
+    await page.getByLabel("Full name").fill("Sam & Co");
+    await page.getByLabel("Business name").fill("A&B + Partners");
+    await page.getByLabel("Phone number").fill("+91 98765 43210");
+    await page.getByLabel("Email address").fill("sam+project@example.com");
+    await page.getByLabel("Required service").selectOption("web-development");
+    await page.getByLabel("Estimated budget range").selectOption("25000-50000");
+    await page.getByLabel("Preferred communication").selectOption("email");
+    await page.getByLabel("Expected start date").fill("2027-01-15");
+    await page.getByLabel("Project description").fill(description);
+    await button.click();
+    await expect(page.getByText("Consent is required", { exact: false })).toBeVisible();
+    expect(context.pages()).toHaveLength(1);
+
+    await page.getByText("I consent to Exacta Web Solution contacting me about this enquiry.").click();
+    await expect(page.getByRole("checkbox")).toBeChecked();
+    const [popup] = await Promise.all([page.waitForEvent("popup"), button.click()]);
+    await popup.waitForURL("https://wa.me/**");
+    const url = new URL(popup.url());
+    expect(url.origin + url.pathname).toBe("https://wa.me/917595045107");
+    expect(url.search).toContain("%26");
+    expect(url.search).toContain("%0A");
+    expect(url.searchParams.get("text")).toBe([
+      "🔔 *NEW BUSINESS ENQUIRY*",
+      "*Exacta Web Solution*",
+      "━━━━━━━━━━━━━━━━",
+      "*Full Name:* Sam & Co",
+      "*Business Name:* A&B + Partners",
+      "*Phone Number:* +91 98765 43210",
+      "*Email Address:* sam+project@example.com",
+      "*City:* Not provided",
+      "*Required Service:* Website Design, Development, Maintenance and SEO",
+      "*Estimated Budget:* Rs. 25,000 - Rs. 50,000",
+      "*Preferred Communication:* Email",
+      "*Expected Start Date:* 2027-01-15",
+      `*Project Description:*\n${description}`,
+      "━━━━━━━━━━━━━━━━",
+      "*Source:* Exacta Web Solution Website",
+      "I am interested in your services. Please contact me regarding my requirements."
+    ].join("\n\n"));
+    await expect(page.getByText(/enquiry received|message delivered/i)).toHaveCount(0);
+    await expect(page.getByText("Cloudflare Turnstile", { exact: false })).toHaveCount(0);
+    await expect(page.getByLabel("Full name")).toHaveValue("Sam & Co");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      page.viewportSize()!.width
     );
-
+    const enquiryEvents = await page.evaluate(() => window.__exactaAnalyticsEvents?.filter(
+      ({ name }) => name === "whatsapp_click" || name === "enquiry_submit_success"
+    ).map(({ name, payload }) => ({ name, payload })));
+    expect(enquiryEvents).toEqual([{
+      name: "whatsapp_click",
+      payload: { form_type: "enquiry", page_path: "/get-in-touch" }
+    }]);
+    expect(posts).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });
 

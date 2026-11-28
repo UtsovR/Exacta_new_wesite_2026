@@ -1,3 +1,4 @@
+import "@/styles/portfolio.css";
 import {
   FinalPageCta,
   InternalSection,

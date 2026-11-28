@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { FooterMotion } from "@/components/animation";
-import { ActionLink } from "@/components/ui";
+import { FooterMotion } from "@/components/animation/FooterMotion";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { ArrowRight } from "@/components/ui/icons";
 import { BrandMark } from "./BrandMark";
 import { SocialIcon } from "./SocialIcon";

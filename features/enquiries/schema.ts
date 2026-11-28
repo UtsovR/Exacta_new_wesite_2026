@@ -1,14 +1,9 @@
 import { z } from "zod";
 import { normalizeTextInput, truncateText } from "@/lib/security";
-import { services } from "@/features/public-content/services";
+import { serviceOptions } from "@/features/public-content/service-options";
 
 // Avoid Zod's browser-side eval probe under the production CSP.
 z.config({ jitless: true });
-
-const serviceOptions = services.map((service) => ({
-  label: service.title,
-  value: service.slug
-}));
 
 export const enquiryServiceOptions = serviceOptions;
 
@@ -27,17 +22,22 @@ export const communicationMethodOptions = [
   { label: "WhatsApp", value: "whatsapp" }
 ] as const;
 
+function normalizeEnquiryText(value: string, maxLength: number) {
+  // A length limit can split an emoji between its two UTF-16 code units.
+  return truncateText(normalizeTextInput(value), maxLength).replace(/[\uD800-\uDBFF]$/u, "");
+}
+
 const optionalText = (maxLength: number) =>
   z
     .string()
-    .transform((value) => truncateText(normalizeTextInput(value), maxLength))
+    .transform((value) => normalizeEnquiryText(value, maxLength))
     .transform((value) => (value.length > 0 ? value : undefined))
     .optional();
 
 const requiredText = (fieldName: string, minLength: number, maxLength: number) =>
   z
     .string()
-    .transform((value) => truncateText(normalizeTextInput(value), maxLength))
+    .transform((value) => normalizeEnquiryText(value, maxLength))
     .pipe(
       z
         .string()
@@ -45,7 +45,7 @@ const requiredText = (fieldName: string, minLength: number, maxLength: number) =
         .max(maxLength, `${fieldName} is too long.`)
     );
 
-const validServiceSlugs = new Set(serviceOptions.map((service) => service.value));
+const validServiceSlugs = new Set<string>(serviceOptions.map((service) => service.value));
 const validBudgetRanges: ReadonlySet<string> = new Set(
   budgetRangeOptions.map((option) => option.value)
 );
@@ -71,7 +71,6 @@ export const enquiryFormSchema = z.object({
     "Enter a valid expected start date."
   ),
   fullName: requiredText("Full name", 2, 120),
-  honeypot: optionalText(120),
   phone: requiredText("Phone number", 8, 32).refine(
     (value) => /^[+()\-\s0-9]{8,32}$/.test(value),
     "Enter a valid phone number."
@@ -84,12 +83,7 @@ export const enquiryFormSchema = z.object({
   serviceSlug: requiredText("Required service", 1, 120).refine(
     (value) => validServiceSlugs.has(value),
     "Select a valid service."
-  ),
-  sourcePage: optionalText(220),
-  turnstileToken: optionalText(4096),
-  utmCampaign: optionalText(120),
-  utmMedium: optionalText(120),
-  utmSource: optionalText(120)
+  )
 });
 
 export type EnquiryFormData = z.infer<typeof enquiryFormSchema>;
@@ -104,18 +98,12 @@ export function createEnquiryFormInput(formData: FormData) {
     email: String(formData.get("email") ?? ""),
     expectedStartDate: String(formData.get("expectedStartDate") ?? ""),
     fullName: String(formData.get("fullName") ?? ""),
-    honeypot: String(formData.get("website") ?? ""),
     phone: String(formData.get("phone") ?? ""),
     preferredCommunicationMethod: String(
       formData.get("preferredCommunicationMethod") ?? ""
     ),
     projectDescription: String(formData.get("projectDescription") ?? ""),
-    serviceSlug: String(formData.get("serviceSlug") ?? ""),
-    sourcePage: String(formData.get("sourcePage") ?? ""),
-    turnstileToken: String(formData.get("turnstileToken") ?? ""),
-    utmCampaign: String(formData.get("utmCampaign") ?? ""),
-    utmMedium: String(formData.get("utmMedium") ?? ""),
-    utmSource: String(formData.get("utmSource") ?? "")
+    serviceSlug: String(formData.get("serviceSlug") ?? "")
   };
 }
 

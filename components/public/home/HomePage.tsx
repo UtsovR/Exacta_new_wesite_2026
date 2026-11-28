@@ -1,4 +1,4 @@
-import { HomeMotionShell } from "@/components/animation";
+import { HomeMotionShell } from "@/components/animation/HomeMotionShell";
 import { ContactPanel } from "./ContactPanel";
 import { DeliverableTabs } from "./DeliverableTabs";
 import { DirectorMessage } from "./DirectorMessage";
@@ -11,7 +11,6 @@ import { SelectedWork } from "./SelectedWork";
 import { ServiceMarquee } from "./ServiceMarquee";
 import { ServicesOverview } from "./ServicesOverview";
 import { SplitHero } from "./SplitHero";
-import { TeamPreview } from "./TeamPreview";
 import { WhyChooseExacta } from "./WhyChooseExacta";
 
 export function HomePage() {
@@ -25,7 +24,6 @@ export function HomePage() {
       <DeliverableTabs />
       <SelectedWork />
       <WhyChooseExacta />
-      <TeamPreview />
       <DirectorMessage />
       <FeedbackPreview />
       <ContactPanel />

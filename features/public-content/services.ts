@@ -1,3 +1,5 @@
+import { serviceOptions } from "./service-options";
+
 export type ServiceDetail = {
   ctaLabel?: string;
   deliverables: string[];
@@ -16,8 +18,11 @@ export type ServiceDetail = {
   title: string;
 };
 
-export const services: ServiceDetail[] = [
-  {
+type ServiceSlug = (typeof serviceOptions)[number]["value"];
+type ServiceContent = Omit<ServiceDetail, "href" | "slug" | "title">;
+
+const content: Record<ServiceSlug, ServiceContent> = {
+  "social-media-marketing": {
     deliverables: [
       "Monthly content calendar",
       "Static posts and carousels",
@@ -40,7 +45,6 @@ export const services: ServiceDetail[] = [
         question: "Does this include replying to comments?"
       }
     ],
-    href: "/services/social-media-marketing",
     problems: [
       "Inconsistent posting",
       "Weak brand presentation",
@@ -58,11 +62,9 @@ export const services: ServiceDetail[] = [
       "Performance review"
     ],
     seoDescription:
-      "Social media marketing and management by Exacta Web Solution for Instagram, Facebook, content planning, creative production and reporting.",
-    slug: "social-media-marketing",
-    title: "Social Media Marketing and Management"
+      "Social media marketing and management by Exacta Web Solution for Instagram, Facebook, content planning, creative production and reporting."
   },
-  {
+  "google-business-profile": {
     deliverables: [
       "Created or optimised Google Business Profile",
       "Business information setup",
@@ -85,7 +87,6 @@ export const services: ServiceDetail[] = [
         question: "Can photos and videos be added?"
       }
     ],
-    href: "/services/google-business-profile",
     problems: [
       "Incomplete local listing",
       "Incorrect contact details",
@@ -103,11 +104,9 @@ export const services: ServiceDetail[] = [
       "Update support"
     ],
     seoDescription:
-      "Google Business Profile creation and management for local visibility, business information, updates and media optimisation.",
-    slug: "google-business-profile",
-    title: "Google Business Profile Creation and Management"
+      "Google Business Profile creation and management for local visibility, business information, updates and media optimisation."
   },
-  {
+  "local-ranking": {
     deliverables: [
       "Local SEO audit",
       "Target keyword list",
@@ -130,7 +129,6 @@ export const services: ServiceDetail[] = [
         question: "Will rankings be tracked?"
       }
     ],
-    href: "/services/local-ranking",
     problems: [
       "Low local search visibility",
       "Weak keyword targeting",
@@ -148,11 +146,9 @@ export const services: ServiceDetail[] = [
       "Performance monitoring"
     ],
     seoDescription:
-      "Google local ranking support with local SEO audits, keywords, profile optimisation and search visibility planning.",
-    slug: "local-ranking",
-    title: "Google Local Ranking"
+      "Google local ranking support with local SEO audits, keywords, profile optimisation and search visibility planning."
   },
-  {
+  "google-ads": {
     deliverables: [
       "Campaign structure",
       "Keyword plan",
@@ -175,7 +171,6 @@ export const services: ServiceDetail[] = [
         question: "Can conversion tracking be added?"
       }
     ],
-    href: "/services/google-ads",
     problems: [
       "Unstructured campaigns",
       "Weak keyword targeting",
@@ -193,11 +188,9 @@ export const services: ServiceDetail[] = [
       "Monitoring and optimisation"
     ],
     seoDescription:
-      "Google Ads campaign setup, keyword planning, ad copy and optimisation support by Exacta Web Solution.",
-    slug: "google-ads",
-    title: "Google Ads"
+      "Google Ads campaign setup, keyword planning, ad copy and optimisation support by Exacta Web Solution."
   },
-  {
+  "meta-ads": {
     deliverables: [
       "Campaign setup",
       "Audience structure",
@@ -220,7 +213,6 @@ export const services: ServiceDetail[] = [
         question: "Can Exacta create the ad visuals?"
       }
     ],
-    href: "/services/meta-ads",
     problems: [
       "Unclear audience targeting",
       "Weak creative testing",
@@ -238,11 +230,9 @@ export const services: ServiceDetail[] = [
       "Monitoring and optimisation"
     ],
     seoDescription:
-      "Meta Ads setup and management for Facebook and Instagram campaigns, audience planning, ad creatives and optimisation.",
-    slug: "meta-ads",
-    title: "Meta Ads"
+      "Meta Ads setup and management for Facebook and Instagram campaigns, audience planning, ad creatives and optimisation."
   },
-  {
+  "graphic-design": {
     deliverables: [
       "Social media graphics",
       "Promotional posters",
@@ -265,7 +255,6 @@ export const services: ServiceDetail[] = [
         question: "Can assets be prepared for print?"
       }
     ],
-    href: "/services/graphic-design",
     problems: [
       "Inconsistent visual identity",
       "Low-quality campaign assets",
@@ -283,11 +272,9 @@ export const services: ServiceDetail[] = [
       "Export preparation"
     ],
     seoDescription:
-      "Professional graphic design for social posts, posters, banners, brochures, ad creatives and brand assets.",
-    slug: "graphic-design",
-    title: "Professional Graphic Design"
+      "Professional graphic design for social posts, posters, banners, brochures, ad creatives and brand assets."
   },
-  {
+  "videography": {
     deliverables: [
       "Shot planning",
       "Professional camera shooting",
@@ -310,7 +297,6 @@ export const services: ServiceDetail[] = [
         question: "Can Exacta help with the video concept?"
       }
     ],
-    href: "/services/videography",
     problems: [
       "Low-quality video presence",
       "Weak content hooks",
@@ -328,11 +314,9 @@ export const services: ServiceDetail[] = [
       "Platform exports"
     ],
     seoDescription:
-      "Professional videography for promotional videos, reels, business shoots, editing and platform-ready exports.",
-    slug: "videography",
-    title: "Professional Videography"
+      "Professional videography for promotional videos, reels, business shoots, editing and platform-ready exports."
   },
-  {
+  "web-development": {
     deliverables: [
       "Responsive website",
       "Custom UI/UX",
@@ -355,7 +339,6 @@ export const services: ServiceDetail[] = [
         question: "Does website development include SEO?"
       }
     ],
-    href: "/services/web-development",
     problems: [
       "Outdated website experience",
       "Poor mobile usability",
@@ -373,11 +356,16 @@ export const services: ServiceDetail[] = [
       "Deployment support"
     ],
     seoDescription:
-      "Website design and development with responsive UI, backend integration, enquiry forms, basic SEO and deployment support.",
-    slug: "web-development",
-    title: "Website Design, Development, Maintenance and SEO"
+      "Website design and development with responsive UI, backend integration, enquiry forms, basic SEO and deployment support."
   }
-];
+};
+
+export const services: ServiceDetail[] = serviceOptions.map(({ value: slug, label: title }) => ({
+  ...content[slug],
+  href: `/services/${slug}`,
+  slug,
+  title
+}));
 
 export function getServiceBySlug(slug: string) {
   return services.find((service) => service.slug === slug);

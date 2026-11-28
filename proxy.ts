@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
   ADMIN_DASHBOARD_PATH,
-  ADMIN_LOGIN_PATH,
-  isAdminRole
-} from "@/features/authentication";
+  ADMIN_LOGIN_PATH
+} from "@/features/authentication/constants";
+import { isAdminRole } from "@/features/authentication/roles";
 import {
   copySupabaseCookies,
   createProxySupabaseClient,

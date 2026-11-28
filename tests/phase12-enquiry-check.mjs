@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const workspaceRoot = fileURLToPath(new URL("../", import.meta.url));
-const appOrigin = "http://127.0.0.1:3000";
+const appOrigin = process.env.EXACTA_ENQUIRY_TEST_ORIGIN ?? "http://127.0.0.1:3000";
 const chromeDebugUrl = "http://127.0.0.1:9229";
 const chromeCandidates = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -159,43 +159,6 @@ async function evaluate(client, expression) {
   return result.result.value;
 }
 
-async function waitForStatus(client, expectedText = "") {
-  let latest = {
-    found: false,
-    text: "",
-    tone: null
-  };
-
-  for (let attempt = 0; attempt < 150; attempt += 1) {
-    try {
-      latest = await evaluate(
-        client,
-        `(() => {
-          const status = document.querySelector("[data-enquiry-status]");
-          return {
-            found: Boolean(status),
-            tone: status?.getAttribute("data-enquiry-status") ?? null,
-            text: status?.innerText ?? ""
-          };
-        })()`
-      );
-
-      if (
-        latest.found &&
-        (!expectedText || latest.text.includes(expectedText))
-      ) {
-        return latest;
-      }
-    } catch {
-      // The form action may briefly replace the execution context.
-    }
-
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-
-  return latest;
-}
-
 async function fillValidForm(client, suffix = "A") {
   await evaluate(
     client,
@@ -293,10 +256,8 @@ try {
       hasForm: Boolean(document.querySelector("[data-enquiry-form]")),
       requiredFields: ["fullName", "phone", "email", "serviceSlug", "projectDescription", "consent"].every((name) => Boolean(document.querySelector('[name="' + name + '"]'))),
       optionalFields: ["businessName", "city", "budgetRange", "preferredCommunicationMethod", "expectedStartDate"].every((name) => Boolean(document.querySelector('[name="' + name + '"]'))),
-      hiddenFields: ["sourcePage", "utmSource", "utmMedium", "utmCampaign", "website", "turnstileToken"].every((name) => Boolean(document.querySelector('[name="' + name + '"]'))),
-      sourcePage: document.querySelector('[name="sourcePage"]')?.value,
-      utmSource: document.querySelector('[name="utmSource"]')?.value,
-      securityNote: document.body.innerText.includes("Cloudflare Turnstile will activate"),
+      handoffNote: document.body.innerText.includes("review it and tap Send"),
+      noTurnstile: !document.body.innerText.includes("Cloudflare Turnstile") && !document.querySelector(".cf-turnstile"),
       noOverflow: document.documentElement.scrollWidth <= window.innerWidth
     }))()`
   );
@@ -340,34 +301,25 @@ try {
     }))()`
   );
 
-  await navigate(desktopClient, "/get-in-touch");
-  await fillValidForm(desktopClient, "A");
-  await evaluate(
-    desktopClient,
-    `document.querySelector("[data-enquiry-submit]").click()`
-  );
-  const configFailure = await waitForStatus(desktopClient);
-
-  await fillValidForm(desktopClient, "A");
-  await evaluate(
-    desktopClient,
-    `document.querySelector("[data-enquiry-submit]").click()`
-  );
-  const duplicateFailure = await waitForStatus(
-    desktopClient,
-    "submitted very recently"
-  );
-
-  await navigate(desktopClient, "/get-in-touch");
-  await fillValidForm(desktopClient, "B");
-  await evaluate(
-    desktopClient,
-    `(() => {
-      document.querySelector('[name="website"]').value = "bot-filled-field";
-      document.querySelector("[data-enquiry-submit]").click();
-    })()`
-  );
-  const honeypot = await waitForStatus(desktopClient, "received");
+  await fillValidForm(desktopClient);
+  const handoff = await evaluate(desktopClient, `(() => {
+    const urls = [];
+    window.open = (url) => { urls.push(url); };
+    const submit = document.querySelector("[data-enquiry-submit]");
+    document.querySelector("[name=consent]").checked = false;
+    submit.click();
+    const consentBlocked = urls.length === 0;
+    document.querySelector("[name=consent]").checked = true;
+    document.querySelector("[name=city]").value = "";
+    submit.click();
+    const url = new URL(urls[0]);
+    return {
+      consentBlocked,
+      recipient: url.origin + url.pathname,
+      message: url.searchParams.get("text"),
+      noDeliveryMessage: !document.querySelector("[data-enquiry-status]")
+    };
+  })()`);
   desktopClient.close();
 
   const mobileClient = await createClient(390, 844, true);
@@ -390,11 +342,8 @@ try {
       initial.hasForm &&
       initial.requiredFields &&
       initial.optionalFields &&
-      initial.hiddenFields &&
-      initial.securityNote,
-    sourceCapture:
-      initial.sourcePage.includes("utm_source=test-suite") &&
-      initial.utmSource === "test-suite",
+      initial.handoffNote &&
+      initial.noTurnstile,
     clientRequiredValidation:
       requiredValidation.noServerStatus &&
       requiredValidation.messages.some((message) => message.includes("Full name")) &&
@@ -403,19 +352,12 @@ try {
       invalidValidation.invalidEmail &&
       invalidValidation.invalidPhone &&
       invalidValidation.body.includes("Enter a valid email address"),
-    safeConfigurationFailure:
-      configFailure.found &&
-      configFailure.tone === "error" &&
-      (configFailure.text.includes("pending Supabase credentials") ||
-        configFailure.text.includes("submitted very recently")),
-    duplicateProtection:
-      duplicateFailure.found &&
-      duplicateFailure.tone === "error" &&
-      duplicateFailure.text.includes("submitted very recently"),
-    honeypotSafeSuccess:
-      honeypot.found &&
-      honeypot.tone === "success" &&
-      honeypot.text.includes("received"),
+    whatsappHandoff:
+      handoff.consentBlocked &&
+      handoff.recipient === "https://wa.me/917595045107" &&
+      handoff.message.includes("*City:* Not provided") &&
+      handoff.message.includes("*Email Address:* phase12-a@example.com") &&
+      handoff.noDeliveryMessage,
     responsive:
       initial.noOverflow &&
       mobile.noOverflow &&
@@ -430,9 +372,7 @@ try {
         initial,
         requiredValidation,
         invalidValidation,
-        configFailure,
-        duplicateFailure,
-        honeypot,
+        handoff,
         mobile,
         assertions
       },

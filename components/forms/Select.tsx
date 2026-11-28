@@ -12,7 +12,7 @@ export type SelectProps = Omit<
   SelectHTMLAttributes<HTMLSelectElement>,
   "children"
 > & {
-  options: SelectOption[];
+  options: readonly SelectOption[];
   placeholder?: string;
 };
 

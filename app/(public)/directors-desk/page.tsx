@@ -1,3 +1,5 @@
+import Image from "next/image";
+import directorPortrait from "@/image_assets/director_portrait.png";
 import { ActionLink } from "@/components/ui";
 import { ArrowRight, Quote } from "@/components/ui/icons";
 import { FinalPageCta, PageHero, PlaceholderNotice } from "@/components/public/internal";
@@ -22,15 +24,15 @@ export default function DirectorsDeskPage() {
         id="json-ld-directors-desk"
       />
       <PageHero
-        badge="Director message and portrait pending"
+        badge="Director message pending"
         eyebrow="Director's Desk"
         title={directorProfile.name}
       >
         <p>{directorProfile.role}</p>
       </PageHero>
       <section className="internal-feature exacta-container">
-        <div className="internal-feature__media" aria-hidden="true">
-          Director portrait pending
+        <div className="internal-feature__media internal-feature__media--portrait">
+          <Image src={directorPortrait} alt="Priyanka Arya, Director of Exacta Web Solution" fill sizes="(min-width: 64rem) 45vw, 100vw" />
         </div>
         <div className="internal-feature__copy">
           <Quote aria-hidden="true" />
@@ -43,7 +45,6 @@ export default function DirectorsDeskPage() {
       </section>
       <PlaceholderNotice
         items={[
-          "Director portrait",
           "Final director's message",
           "Signature image, if available",
           "Leadership introduction"

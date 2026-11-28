@@ -93,134 +93,6 @@
   object-position: center;
 }
 
-.home-hero-visual__chip {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  border: 1px solid rgb(255 255 255 / 16%);
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 12%);
-  color: var(--color-brand-white);
-  font-size: var(--text-label);
-  font-weight: var(--font-weight-bold);
-  padding-inline: var(--space-3);
-}
-
-.home-hero-visual__chip.is-social {
-  inset-block-start: 12%;
-  inset-inline-start: 9%;
-}
-
-.home-hero-visual__chip.is-google {
-  inset-block-start: 32%;
-  inset-inline-end: 8%;
-}
-
-.home-hero-visual__chip.is-web {
-  inset-block-end: 14%;
-  inset-inline-start: 12%;
-}
-
-.home-hero-visual__amplifier {
-  position: absolute;
-  inset-block-start: 36%;
-  inset-inline-start: 22%;
-  z-index: 3;
-  inline-size: 48%;
-  aspect-ratio: 1.65;
-  border-radius: var(--radius-card);
-  background: var(--color-accent);
-  transform: rotate(-8deg);
-}
-
-.home-hero-visual__amplifier::before {
-  position: absolute;
-  inset-block: 18%;
-  inset-inline-start: -12%;
-  inline-size: 24%;
-  border-radius: var(--radius-pill);
-  background: var(--color-brand-white);
-  content: "";
-}
-
-.home-hero-visual__amplifier::after {
-  position: absolute;
-  inset-block: 18%;
-  inset-inline-end: -18%;
-  inline-size: 32%;
-  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-  background: var(--color-brand-white);
-  content: "";
-}
-
-.home-hero-visual__amplifier span {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 18%;
-  inline-size: 64%;
-  block-size: 0.3rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  transform: translateY(-50%);
-}
-
-.home-hero-visual__ribbons span {
-  position: absolute;
-  inset-inline: -8%;
-  display: block;
-  block-size: 3.4rem;
-  border-radius: var(--radius-pill);
-  opacity: 0.92;
-}
-
-.home-hero-visual__ribbons span:nth-child(1) {
-  inset-block-end: 18%;
-  background: var(--color-accent);
-  transform: rotate(-10deg);
-}
-
-.home-hero-visual__ribbons span:nth-child(2) {
-  inset-block-end: 7%;
-  background: var(--color-signal-blue);
-  transform: rotate(8deg);
-}
-
-.home-hero-visual__ribbons span:nth-child(3) {
-  inset-block-end: -4%;
-  background: var(--color-aqua);
-  transform: rotate(-4deg);
-}
-
-.home-hero-visual__data {
-  position: absolute;
-  inset-block-start: 14%;
-  inset-inline-end: 14%;
-  display: grid;
-  gap: var(--space-2);
-  inline-size: 6rem;
-}
-
-.home-hero-visual__data span {
-  display: block;
-  block-size: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 74%);
-}
-
-.home-hero-visual__data span:nth-child(2) {
-  inline-size: 78%;
-}
-
-.home-hero-visual__data span:nth-child(3) {
-  inline-size: 56%;
-}
-
-.home-hero-visual__data span:nth-child(4) {
-  inline-size: 86%;
-}
-
 .home-metrics {
   background: var(--color-ink);
   color: var(--color-brand-white);
@@ -323,7 +195,6 @@
 
 .home-services__grid,
 .home-work__grid,
-.home-team__grid,
 .home-feedback__grid {
   display: grid;
   gap: var(--space-4);
@@ -332,7 +203,6 @@
 
 .home-service-card,
 .home-project-card,
-.home-team-card,
 .home-feedback-card,
 .home-why__benefits article,
 .home-process-step {
@@ -371,7 +241,6 @@
 
 .home-service-card h3,
 .home-project-card h3,
-.home-team-card h3,
 .home-feedback-card h3,
 .home-process-step h3 {
   color: var(--color-primary);
@@ -381,7 +250,6 @@
 
 .home-service-card p,
 .home-project-card p,
-.home-team-card p,
 .home-feedback-card p,
 .home-process-step p,
 .home-service-card__deliverables p {
@@ -524,7 +392,6 @@
 }
 
 .home-project-card__media,
-.home-team-card__portrait,
 .home-director__portrait,
 .home-contact__map {
   display: grid;
@@ -548,7 +415,6 @@
 }
 
 .home-project-card__content,
-.home-team-card > div:last-child,
 .home-feedback-card {
   display: grid;
   gap: var(--space-4);
@@ -595,30 +461,9 @@
   font-size: var(--text-body-large);
 }
 
-.home-team__header,
 .home-feedback__header {
   display: grid;
   gap: var(--space-5);
-}
-
-.home-team {
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 52%), transparent 40%),
-    var(--color-background);
-}
-
-.home-team__header .eyebrow {
-  margin-block-end: var(--space-3);
-  color: var(--color-muted);
-  letter-spacing: 0.08em;
-}
-
-.home-team__intro {
-  margin-block-start: var(--space-4);
-  color: var(--color-muted);
-  font-size: var(--text-body-large);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.5;
 }
 
 .home-feedback {
@@ -648,45 +493,12 @@
   background: var(--color-brand-white);
 }
 
-.home-team__header h2,
 .home-contact h2 {
   max-width: 12ch;
   color: var(--color-primary);
   font-size: var(--text-section-heading);
   line-height: var(--leading-heading);
   text-transform: uppercase;
-}
-
-.home-team-card {
-  overflow: hidden;
-  border-color: rgb(9 15 96 / 12%);
-  box-shadow: 0 1rem 2.5rem rgb(9 15 96 / 7%);
-  transition:
-    border-color var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard),
-    transform var(--duration-base) var(--ease-standard);
-}
-
-.home-team-card__portrait {
-  min-height: 20rem;
-  background:
-    linear-gradient(155deg, rgb(9 15 96 / 92%), rgb(244 230 0 / 72%)),
-    var(--color-primary);
-  color: var(--color-brand-white);
-}
-
-.home-team-card > div:last-child {
-  gap: var(--space-3);
-  padding: var(--space-6);
-}
-
-.home-team-card > div:last-child .eyebrow {
-  color: var(--color-primary);
-  letter-spacing: 0.05em;
-}
-
-.home-team-card > div:last-child > p:last-child {
-  line-height: 1.65;
 }
 
 .home-director {
@@ -701,8 +513,15 @@
 }
 
 .home-director__portrait {
+  position: relative;
+  overflow: hidden;
   min-height: 28rem;
   border-radius: var(--radius-media);
+}
+
+.home-director__portrait img {
+  object-fit: cover;
+  object-position: center 70%;
 }
 
 .home-director__message {
@@ -921,7 +740,6 @@
   [data-motion-root] .home-hero-visual__screen,
   [data-motion-root] .home-service-card,
   [data-motion-root] .home-project-card,
-  [data-motion-root] .home-team-card,
   [data-motion-root] .home-feedback-card,
   [data-motion-root] .home-why__benefits article,
   [data-motion-root] .home-director__portrait {
@@ -950,7 +768,6 @@
 
   .home-service-card,
   .home-project-card,
-  .home-team-card,
   .home-feedback-card,
   .home-why__benefits article {
     transition:
@@ -960,7 +777,6 @@
   }
 
   .home-project-card__media,
-  .home-team-card__portrait,
   .home-director__portrait {
     transition:
       box-shadow var(--duration-base) var(--ease-standard),
@@ -969,7 +785,6 @@
 
   .home-service-card:hover,
   .home-project-card:hover,
-  .home-team-card:hover,
   .home-feedback-card:hover,
   .home-why__benefits article:hover {
     border-color: rgb(33 101 245 / 34%);
@@ -978,7 +793,6 @@
   }
 
   .home-project-card:hover .home-project-card__media,
-  .home-team-card:hover .home-team-card__portrait,
   .home-director__portrait:hover {
     transform: scale(1.015);
   }
@@ -1010,7 +824,6 @@
   }
 
   .home-services__grid,
-  .home-team__grid,
   .home-feedback__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1028,7 +841,6 @@
     grid-column: 1 / -1;
   }
 
-  .home-team__header,
   .home-feedback__header {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;

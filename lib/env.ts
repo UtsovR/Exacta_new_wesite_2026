@@ -16,11 +16,6 @@ const optionalUrl = z.preprocess(
   z.string().url().optional()
 );
 
-const optionalEmail = z.preprocess(
-  emptyStringToUndefined,
-  z.string().email().optional()
-);
-
 const optionalBooleanString = z.preprocess(
   emptyStringToUndefined,
   z.enum(["true", "false"]).optional()
@@ -48,10 +43,6 @@ export const serverEnvSchema = publicEnvSchema
     CLOUDINARY_CLOUD_NAME: optionalString,
     CLOUDINARY_API_KEY: optionalString,
     CLOUDINARY_API_SECRET: optionalString,
-    ENQUIRY_NOTIFICATION_EMAIL: optionalEmail,
-    ENQUIRY_SEND_CUSTOMER_CONFIRMATION: optionalBooleanString,
-    RESEND_FROM_EMAIL: optionalEmail,
-    RESEND_API_KEY: optionalString,
     TURNSTILE_SITE_KEY: optionalString,
     TURNSTILE_SECRET_KEY: optionalString,
     SENTRY_DSN: optionalUrl
@@ -104,11 +95,6 @@ export function getServerEnv(source: NodeJS.ProcessEnv = process.env): ServerEnv
     CLOUDINARY_CLOUD_NAME: source.CLOUDINARY_CLOUD_NAME,
     CLOUDINARY_API_KEY: source.CLOUDINARY_API_KEY,
     CLOUDINARY_API_SECRET: source.CLOUDINARY_API_SECRET,
-    ENQUIRY_NOTIFICATION_EMAIL: source.ENQUIRY_NOTIFICATION_EMAIL,
-    ENQUIRY_SEND_CUSTOMER_CONFIRMATION:
-      source.ENQUIRY_SEND_CUSTOMER_CONFIRMATION,
-    RESEND_FROM_EMAIL: source.RESEND_FROM_EMAIL,
-    RESEND_API_KEY: source.RESEND_API_KEY,
     TURNSTILE_SITE_KEY: source.TURNSTILE_SITE_KEY,
     TURNSTILE_SECRET_KEY: source.TURNSTILE_SECRET_KEY,
     SENTRY_DSN: source.SENTRY_DSN

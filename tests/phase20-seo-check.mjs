@@ -23,7 +23,6 @@ const publicRoutes = [
   "/case-studies",
   "/case-studies/website-transformation",
   "/process",
-  "/team",
   "/directors-desk",
   "/feedback",
   "/contact",
@@ -399,7 +398,6 @@ try {
     (result) => result.route === "/services/local-ranking"
   );
   const contactResult = routeResults.find((result) => result.route === "/contact");
-  const teamResult = routeResults.find((result) => result.route === "/team");
   const directorResult = routeResults.find(
     (result) => result.route === "/directors-desk"
   );
@@ -455,7 +453,6 @@ try {
       serviceResult?.schemaTypes.includes("FAQPage") &&
       localRankingResult?.schemaTypes.includes("Service") &&
       contactResult?.schemaTypes.includes("FAQPage") &&
-      teamResult?.schemaTypes.includes("ItemList") &&
       directorResult?.schemaTypes.includes("Person") &&
       caseStudyResult?.schemaTypes.includes("CreativeWork"),
     sitemapComplete:

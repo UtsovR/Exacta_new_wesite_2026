@@ -28,7 +28,6 @@ const requiredRoutes = [
   "/work",
   "/case-studies",
   "/case-studies/website-transformation",
-  "/team",
   "/directors-desk",
   "/feedback",
   "/contact",

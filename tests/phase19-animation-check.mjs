@@ -251,8 +251,7 @@ try {
   ]);
 
   const sourceAssertions = {
-    gsapDependency:
-      packageFile.includes('"gsap"') && packageFile.includes('"@gsap/react"'),
+    gsapDependency: Boolean(JSON.parse(packageFile).dependencies.gsap),
     gsapPluginSetup:
       gsapFile.includes('import("gsap")') &&
       gsapFile.includes('import("gsap/ScrollTrigger")') &&
@@ -281,7 +280,7 @@ try {
     cardAndButtonMotion:
       componentStyles.includes(".ui-button:hover .ui-button__icon:last-child") &&
       homeStyles.includes(".home-project-card:hover") &&
-      homeStyles.includes(".home-team-card:hover"),
+      homeStyles.includes(".home-feedback-card:hover"),
     footerMotion:
       footerMotionFile.includes("data-motion-footer") &&
       footerMotionFile.includes("IntersectionObserver") &&
@@ -380,7 +379,7 @@ try {
           getComputedStyle(activePanel).animationName === "ui-tab-panel-enter",
         contentVisible:
           document.querySelector("h1")?.getBoundingClientRect().height > 0 &&
-          Array.from(document.querySelectorAll(".home-project-card, .home-team-card"))
+          Array.from(document.querySelectorAll(".home-project-card, .home-feedback-card"))
             .every((element) => element.getBoundingClientRect().height > 0),
         footerMotion: Boolean(footer) && footer.dataset.reducedMotion === "false",
         mainCount: document.querySelectorAll("main#main-content").length,
@@ -431,7 +430,7 @@ try {
     mobileClient,
     `(() => ({
       heroVisible: document.querySelector(".home-hero")?.getBoundingClientRect().height > 0,
-      cardsVisible: Array.from(document.querySelectorAll(".home-service-card, .home-team-card"))
+      cardsVisible: Array.from(document.querySelectorAll(".home-service-card, .home-feedback-card"))
         .every((element) => element.getBoundingClientRect().height > 0),
       noHorizontalOverflow: document.documentElement.scrollWidth <= window.innerWidth,
       processProgressPresent: Boolean(document.querySelector("[data-process-progress]")),

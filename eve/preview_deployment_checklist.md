@@ -20,10 +20,6 @@ Configure these in the Netlify deploy preview context or Netlify UI. Secret valu
 - `CLOUDINARY_CLOUD_NAME`
 - `CLOUDINARY_API_KEY`
 - `CLOUDINARY_API_SECRET`
-- `RESEND_API_KEY`
-- `RESEND_FROM_EMAIL`
-- `ENQUIRY_NOTIFICATION_EMAIL`
-- `ENQUIRY_SEND_CUSTOMER_CONFIRMATION`
 - `TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET_KEY`
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID`
@@ -49,9 +45,8 @@ Optional preview-only values:
 5. Set `NEXT_PUBLIC_SITE_URL` to the Netlify deploy preview URL after the first deployment, then redeploy.
 6. Confirm the linked Supabase project or preview schema has the approved database setup applied.
 7. Confirm Cloudinary upload signing variables are present.
-8. Confirm Resend sender and notification recipient are present.
-9. Confirm Turnstile site and secret keys are for the preview domain.
-10. Trigger a preview deployment from a branch or pull request.
+8. Confirm Turnstile site and secret keys are for the preview domain and used by the feedback form.
+9. Trigger a preview deployment from a branch or pull request.
 
 ## Preview Smoke Tests
 
@@ -62,7 +57,7 @@ Run these on the generated Netlify deploy preview URL:
 - Service detail pages load.
 - Portfolio listing and case-study pages load.
 - Enquiry form validates invalid input.
-- Enquiry form can submit valid test data.
+- Valid enquiry details open a prefilled WhatsApp conversation without a website submission.
 - Feedback form validates invalid input.
 - Feedback form can submit valid test data.
 - Admin login page loads.

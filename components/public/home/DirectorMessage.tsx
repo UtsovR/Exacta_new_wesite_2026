@@ -1,3 +1,5 @@
+import Image from "next/image";
+import directorPortrait from "@/image_assets/director_portrait.png";
 import { ActionLink } from "@/components/ui";
 import { ArrowRight, Quote } from "@/components/ui/icons";
 
@@ -5,8 +7,8 @@ export function DirectorMessage() {
   return (
     <section className="home-director section-block" data-section="director" aria-labelledby="director-title">
       <div className="exacta-container home-director__layout">
-        <div className="home-director__portrait" aria-hidden="true">
-          <span>Director portrait pending</span>
+        <div className="home-director__portrait">
+          <Image src={directorPortrait} alt="Priyanka Arya, Director of Exacta Web Solution" fill sizes="(min-width: 64rem) 45vw, 100vw" />
         </div>
         <div className="home-director__message">
           <Quote aria-hidden="true" />

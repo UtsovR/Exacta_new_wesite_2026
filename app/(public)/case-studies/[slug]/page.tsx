@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyDetail } from "@/components/public/portfolio";
 import { JsonLd } from "@/components/seo";
+import "@/styles/portfolio.css";
 import {
   getApprovedTestimonial,
   getNextPublishedPortfolioProject,

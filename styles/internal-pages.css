@@ -114,6 +114,47 @@
   line-height: 1.15;
 }
 
+.service-visual,
+.editorial-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-primary);
+}
+
+.service-visual img,
+.editorial-visual img {
+  object-fit: cover;
+}
+
+.service-summary-card {
+  overflow: hidden;
+}
+
+.service-summary-card .service-visual {
+  aspect-ratio: 3 / 2;
+  margin: calc(var(--space-5) * -1) calc(var(--space-5) * -1) 0;
+  border-radius: 0;
+}
+
+.service-summary-card .service-visual img {
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+.service-summary-card:hover .service-visual img,
+.service-summary-card:focus-within .service-visual img {
+  transform: scale(1.035);
+}
+
+.service-detail-visual,
+.editorial-visual {
+  aspect-ratio: 3 / 2;
+  min-height: 18rem;
+  max-height: 38rem;
+  margin-block-end: var(--space-6);
+  box-shadow: 0 1.5rem 4rem rgb(9 15 96 / 12%);
+}
+
 .internal-action-row,
 .internal-tags {
   display: flex;
@@ -206,7 +247,6 @@
   color: var(--color-brand-white);
 }
 
-.internal-profile-card__image,
 .internal-feature__media,
 .internal-map-placeholder {
   display: grid;
@@ -219,6 +259,17 @@
   color: var(--color-brand-white);
   font-weight: var(--font-weight-bold);
   text-align: center;
+}
+
+.internal-feature__media--portrait {
+  position: relative;
+  overflow: hidden;
+  min-height: 28rem;
+}
+
+.internal-feature__media--portrait img {
+  object-fit: cover;
+  object-position: center 70%;
 }
 
 .internal-feature {
@@ -413,7 +464,6 @@
   grid-column: 1 / -1;
 }
 
-.enquiry-form__honeypot,
 .feedback-form__honeypot {
   position: absolute;
   overflow: hidden;
@@ -423,12 +473,11 @@
   white-space: nowrap;
 }
 
-.enquiry-form .ui-toast,
 .feedback-form .ui-toast {
   inline-size: 100%;
 }
 
-.enquiry-form__security-note,
+.enquiry-form__handoff-note,
 .feedback-form__security-note {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -437,7 +486,6 @@
   padding: var(--space-4);
 }
 
-.enquiry-form__turnstile,
 .feedback-form__turnstile {
   display: grid;
   gap: var(--space-2);
@@ -748,6 +796,11 @@
   .internal-hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
     padding-block: var(--space-16) var(--space-12);
+  }
+
+  .service-detail-visual,
+  .editorial-visual {
+    aspect-ratio: 16 / 7;
   }
 
   .internal-grid--two {

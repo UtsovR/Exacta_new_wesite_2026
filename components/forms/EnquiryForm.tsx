@@ -1,12 +1,9 @@
 "use client";
 
-import Script from "next/script";
 import type { FormEvent } from "react";
-import { useActionState, useEffect, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
-import { Button, Toast } from "@/components/ui";
-import { submitEnquiry } from "@/features/enquiries/actions";
-import { initialEnquiryActionState } from "@/features/enquiries/state";
+import { useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/ui";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
   budgetRangeOptions,
   communicationMethodOptions,
@@ -15,6 +12,7 @@ import {
   enquiryServiceOptions,
   type EnquiryFieldName
 } from "@/features/enquiries/schema";
+import { createEnquiryWhatsAppUrl } from "@/features/enquiries/whatsapp";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { Checkbox } from "./Checkbox";
 import { FormField } from "./FormField";
@@ -22,12 +20,6 @@ import { Input } from "./Input";
 import { Select } from "./Select";
 import { Textarea } from "./Textarea";
 import { ValidationMessage } from "./ValidationMessage";
-
-declare global {
-  interface Window {
-    onExactaTurnstileSuccess?: (token: string) => void;
-  }
-}
 
 type FieldErrors = Partial<Record<EnquiryFieldName, string[]>>;
 
@@ -42,103 +34,18 @@ const enquiryFieldFocusOrder: EnquiryFieldName[] = [
   "city",
   "budgetRange",
   "preferredCommunicationMethod",
-  "expectedStartDate",
-  "turnstileToken"
+  "expectedStartDate"
 ];
 
-type SourceFields = {
-  sourcePage: string;
-  utmCampaign: string;
-  utmMedium: string;
-  utmSource: string;
-};
+// Keep the submit button disabled until the client can intercept form submission.
+const subscribeToHydration = () => () => {};
 
-export type EnquiryFormProps = {
-  turnstileSiteKey?: string;
-};
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-
-  return (
-    <Button
-      className="internal-form__full"
-      data-enquiry-submit
-      disabled={pending}
-      type="submit"
-    >
-      {pending ? "Submitting Enquiry..." : "Submit Enquiry"}
-    </Button>
-  );
-}
-
-export function EnquiryForm({ turnstileSiteKey }: EnquiryFormProps) {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction] = useActionState(
-    submitEnquiry,
-    initialEnquiryActionState
-  );
+export function EnquiryForm() {
+  const canSubmit = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [clientErrors, setClientErrors] = useState<FieldErrors>({});
-  const [sourceFields, setSourceFields] = useState<SourceFields>({
-    sourcePage: "/get-in-touch",
-    utmCampaign: "",
-    utmMedium: "",
-    utmSource: ""
-  });
-  const [clientFormError, setClientFormError] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      const url = new URL(window.location.href);
-      setSourceFields({
-        sourcePage: `${url.pathname}${url.search}`,
-        utmCampaign: url.searchParams.get("utm_campaign") ?? "",
-        utmMedium: url.searchParams.get("utm_medium") ?? "",
-        utmSource: url.searchParams.get("utm_source") ?? ""
-      });
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => {
-    if (state.status === "success") {
-      trackAnalyticsEvent("enquiry_submit_success", {
-        form_type: "enquiry",
-        page_path: window.location.pathname,
-        status: "success"
-      });
-
-      const timeoutId = window.setTimeout(() => {
-        formRef.current?.reset();
-        setClientErrors({});
-        setClientFormError("");
-        setTurnstileToken("");
-      }, 0);
-
-      return () => window.clearTimeout(timeoutId);
-    }
-
-    return undefined;
-  }, [state.status]);
-
-  useEffect(() => {
-    if (!turnstileSiteKey) {
-      return;
-    }
-
-    window.onExactaTurnstileSuccess = (token: string) => {
-      setTurnstileToken(token);
-    };
-
-    return () => {
-      delete window.onExactaTurnstileSuccess;
-    };
-  }, [turnstileSiteKey]);
 
   function getError(field: EnquiryFieldName) {
-    return clientErrors[field]?.[0] ?? state.fieldErrors?.[field]?.[0];
+    return clientErrors[field]?.[0];
   }
 
   function fieldProps(
@@ -158,14 +65,13 @@ export function EnquiryForm({ turnstileSiteKey }: EnquiryFormProps) {
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const parsed = enquiryFormSchema.safeParse(createEnquiryFormInput(formData));
 
     if (!parsed.success) {
-      event.preventDefault();
       const errors = parsed.error.flatten().fieldErrors;
       setClientErrors(errors);
-      setClientFormError("");
 
       const firstInvalidName =
         enquiryFieldFocusOrder.find((field) => errors[field]?.length) ??
@@ -179,107 +85,22 @@ export function EnquiryForm({ turnstileSiteKey }: EnquiryFormProps) {
       return;
     }
 
-    const signature = [
-      parsed.data.email.toLowerCase(),
-      parsed.data.phone,
-      parsed.data.serviceSlug,
-      parsed.data.projectDescription
-    ].join("|");
-    const now = Date.now();
-    const previousSubmission = window.sessionStorage.getItem(
-      "exacta:last-enquiry-submission"
-    );
-    const previous = previousSubmission
-      ? (JSON.parse(previousSubmission) as {
-          signature?: string;
-          submittedAt?: number;
-        })
-      : null;
-
-    if (
-      previous?.signature === signature &&
-      previous.submittedAt &&
-      now - previous.submittedAt < 2 * 60 * 1000
-    ) {
-      event.preventDefault();
-      setClientErrors({});
-      setClientFormError(
-        "This enquiry was submitted very recently. Please wait before trying again."
-      );
-      return;
-    }
-
-    window.sessionStorage.setItem(
-      "exacta:last-enquiry-submission",
-      JSON.stringify({
-        signature,
-        submittedAt: now
-      })
-    );
     setClientErrors({});
-    setClientFormError("");
+    window.open(createEnquiryWhatsAppUrl(parsed.data), "_blank", "noopener,noreferrer");
+    trackAnalyticsEvent("whatsapp_click", {
+      form_type: "enquiry",
+      page_path: window.location.pathname
+    });
   }
-
-  const visibleStatus = clientFormError
-    ? {
-        message: clientFormError,
-        status: "error" as const
-      }
-    : state;
 
   return (
     <form
-      action={formAction}
       aria-label="Get in Touch enquiry form"
       className="internal-form internal-form--grid enquiry-form"
       data-enquiry-form
       noValidate
       onSubmit={handleSubmit}
-      ref={formRef}
     >
-      {turnstileSiteKey ? (
-        <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-          strategy="afterInteractive"
-        />
-      ) : null}
-
-      {visibleStatus.status !== "idle" ? (
-        <div className="internal-form__full">
-          <Toast
-            data-enquiry-status={visibleStatus.status}
-            title={
-              visibleStatus.status === "success"
-                ? "Enquiry received"
-                : "Enquiry not submitted"
-            }
-            tone={visibleStatus.status === "success" ? "success" : "danger"}
-          >
-            <p>{visibleStatus.message}</p>
-            {"enquiryNumber" in visibleStatus && visibleStatus.enquiryNumber ? (
-              <p>Reference: {visibleStatus.enquiryNumber}</p>
-            ) : null}
-          </Toast>
-        </div>
-      ) : null}
-
-      <div className="enquiry-form__honeypot" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input
-          autoComplete="off"
-          id="website"
-          name="website"
-          tabIndex={-1}
-          type="text"
-        />
-      </div>
-
-      <input name="sourcePage" type="hidden" value={sourceFields.sourcePage} />
-      <input name="utmSource" type="hidden" value={sourceFields.utmSource} />
-      <input name="utmMedium" type="hidden" value={sourceFields.utmMedium} />
-      <input name="utmCampaign" type="hidden" value={sourceFields.utmCampaign} />
-      <input name="turnstileToken" type="hidden" value={turnstileToken} />
-
       <FormField
         error={getError("fullName")}
         id="fullName"
@@ -415,25 +236,6 @@ export function EnquiryForm({ turnstileSiteKey }: EnquiryFormProps) {
         />
       </FormField>
 
-      {turnstileSiteKey ? (
-        <div className="internal-form__full enquiry-form__turnstile">
-          <div
-            className="cf-turnstile"
-            data-callback="onExactaTurnstileSuccess"
-            data-sitekey={turnstileSiteKey}
-          />
-          {getError("turnstileToken") ? (
-            <ValidationMessage id="turnstileToken-error">
-              {getError("turnstileToken")}
-            </ValidationMessage>
-          ) : null}
-        </div>
-      ) : (
-        <p className="internal-form__full enquiry-form__security-note">
-          Cloudflare Turnstile will activate after site credentials are configured.
-        </p>
-      )}
-
       <div className="internal-form__full">
         <Checkbox
           id="consent"
@@ -449,7 +251,19 @@ export function EnquiryForm({ turnstileSiteKey }: EnquiryFormProps) {
         ) : null}
       </div>
 
-      <SubmitButton />
+      <p className="internal-form__full enquiry-form__handoff-note" id="enquiry-handoff-note">
+        Your enquiry will open in WhatsApp so you can review it and tap Send.
+      </p>
+      <Button
+        aria-describedby="enquiry-handoff-note"
+        className="internal-form__full"
+        data-enquiry-submit
+        disabled={!canSubmit}
+        leadingIcon={<WhatsAppIcon />}
+        type="submit"
+      >
+        Send Enquiry via WhatsApp
+      </Button>
     </form>
   );
 }

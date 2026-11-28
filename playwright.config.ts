@@ -17,8 +17,6 @@ export default defineConfig({
   webServer: {
     command: `cmd.exe /c npx.cmd pnpm@11.13.1 start --hostname 127.0.0.1 --port ${port}`,
     env: {
-      ENQUIRY_NOTIFICATION_EMAIL: "",
-      RESEND_API_KEY: "",
       SUPABASE_SERVICE_ROLE_KEY: "",
       TURNSTILE_SECRET_KEY: "",
       TURNSTILE_SITE_KEY: ""

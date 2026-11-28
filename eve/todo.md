@@ -19,6 +19,98 @@ Important execution rule:
 - No implementation task may be marked complete until its acceptance criteria are met and relevant checks have passed.
 - Production code must not be started until the proposed phase is explicitly approved.
 
+## Final production optimisation and Netlify deployment
+
+This roadmap tracks the final production brief separately from the historical phases below. Each numbered phase needs owner approval before implementation. The current public enquiry flow opens WhatsApp for the customer to review and send. The public Team page was retired. Admin team records and historical enquiry records are separate features.
+
+### 1. Codebase audit and baseline measurements
+
+- [x] Obtain approval for the read-only engineering audit and its reports.
+- [x] Inventory the current working tree, build, routes, data access, permissions and deployment configuration.
+- [x] Measure production pages on mobile and desktop and capture responsive evidence.
+- [x] Prioritise findings, distinguish measured results from staging dependencies, and submit the [baseline audit](../docs/production-audit.md) for review.
+- [x] Owner accepted Phase 1 and approved Phase 2.
+
+### 2. Code quality and architecture optimisation
+
+- [x] Review dependency advisories and apply compatible fixes. Production audit returned zero findings. One moderate development-only minimatch advisory requires an approved major-version update.
+- [x] Verify unused packages, exports and selectors against imports, build output and behavioural tests. Remove `react-hook-form`, `@gsap/react` and the retired Team and hero selectors.
+- [x] Review public and admin module boundaries, rendering choices and repeated reads. Validate with a clean frozen install, production build, lint, TypeScript, 24 public routes and 16 applicable browser checks. [Phase 2 verification](../docs/production-audit.md#phase-2-verification-on-28-november-2026)
+
+### 3. Frontend performance optimisation
+
+- [x] Obtain owner approval for Phase 3.
+- [ ] Compare route-level JavaScript, CSS, hydration, long tasks and third-party costs with the Phase 1 baseline.
+- [ ] Defer nonessential work and separate route-specific assets where measurements support a change.
+- [ ] Retest the same routes, browser profiles and conditions. Record transfer and lab timing changes.
+
+### 4. Image, video and font optimisation
+
+- [ ] Optimise responsive variants, image sizes, loading priority and image descriptions while preserving original assets.
+- [ ] Measure a hero poster, video delivery and mobile playback policy against the original layout and byte budget.
+- [ ] Review font licences, subsetting, fallback metrics and preload choices. Test build reproducibility.
+
+### 5. Responsive design optimisation
+
+- [ ] Address overflow, clipping, spacing, grids and fixed-header collisions at the 19 specified widths.
+- [ ] Check portrait, landscape, touch, safe areas, 200% zoom and authenticated admin tables.
+- [ ] Compare representative screenshots and verify the mobile menu, forms and footer.
+
+### 6. Animation optimisation
+
+- [ ] Measure the first-visit loader, GSAP reveals and scroll behaviour with motion enabled and reduced.
+- [ ] Review teardown, repeated navigation and offscreen playback. Preserve essential content with JavaScript unavailable.
+- [ ] Recheck LCP, long tasks and layout shifts after approved adjustments.
+
+### 7. Technical and on-page SEO
+
+- [ ] Verify titles, descriptions, canonical host, headings, favicons, social previews and internal links.
+- [ ] Review legacy URLs, redirects, sitemap coverage and separate indexing policies for public, private and preview contexts.
+- [ ] Record evidence in the SEO audit, keyword map and redirect map. Obtain approval for substantive copy changes.
+
+### 8. Local SEO and structured data
+
+- [ ] Verify business name, address, contact details, hours, service areas and profiles against owner-approved sources.
+- [ ] Align visible details with structured data and consolidate entity references. Review review/rating markup and attribution.
+- [ ] Validate representative rendered JSON-LD and document unverifiable claims.
+
+### 9. Backend and database optimisation
+
+- [ ] Review projections, list limits, counts, indexes, request fan-out and feedback retry behaviour.
+- [ ] Trace admin-managed content through publication and cache invalidation to a public page in staging.
+- [ ] Prepare any migration separately for review and verify private data isolation with authorised fixtures.
+
+### 10. Authentication and security review
+
+- [ ] Reconcile feedback column privileges, account provisioning and settings permissions with the intended role model.
+- [ ] Review session handling, redirects, protected actions, export caching, feedback spam controls and analytics payloads.
+- [ ] Verify configuration and authorisation with approved staging accounts. Document findings, remediation and retests in the security audit.
+
+### 11. Accessibility optimisation
+
+- [ ] Correct verified contrast, focus, labelling, navigation and form announcement issues.
+- [ ] Check keyboard, screen reader, reduced motion, zoom and touch interactions across public and admin workflows.
+- [ ] Repeat automated accessibility checks and record manual results.
+
+### 12. Netlify configuration
+
+- [ ] Verify the native Next.js adapter, pnpm install, runtime, build contexts, private cache headers and preview indexing.
+- [ ] Document environment variables, GitHub connection, Supabase redirect allowlist, preferred domain, HTTPS, DNS and rollback.
+- [ ] Validate an authorised preview with SSR, ISR, actions, image delivery and auth. Obtain separate approval for any live changes.
+
+### 13. Automated and visual regression testing
+
+- [ ] Exercise public routes, mobile navigation, media, WhatsApp validation and moderated feedback across available browser engines.
+- [ ] Exercise admin roles, session persistence and CMS workflows with approved staging data.
+- [ ] Compare visual references, fix test drift, and record test failures and platform limitations.
+
+### 14. Final production-readiness verification
+
+- [ ] Verify frozen installation, TypeScript, lint, production and Netlify builds, dependency audit and critical flows.
+- [ ] Complete the before-and-after performance report, pre-launch checklist, deferred content list and maintenance guide.
+- [ ] Obtain owner acceptance, verify backup and rollback, and request production deployment approval only when launch gates pass.
+- [ ] After authorised deployment, verify the live domain, HTTPS, routing, caches, indexing, auth and forms. Record field vitals when data exists.
+
 ## Current Project Status
 
 - [x] Read `eve/prd.md`
@@ -941,7 +1033,14 @@ Create the public portfolio and case-study display foundation before admin conte
 - [x] Lint passes
 - [x] Production build passes
 
-## Phase 12: Contact And Enquiry System
+## Direct WhatsApp Enquiry Integration
+
+- [ ] Route public Get in Touch enquiries directly to WhatsApp. **Ready for review**
+- The production build, TypeScript, lint, and enquiry checks passed. Browser tests confirmed the handoff on desktop, tablet and mobile viewports, including validation, consent, message encoding, and no website submission.
+- Native WhatsApp app launch and message delivery were outside the browser tests. The separate analytics suite could not start its dev server. The broader security suite stopped at the anonymous Supabase published-services read check.
+- This owner-approved change supersedes the Phase 12 public enquiry storage, email notifications, and Turnstile requirements. The existing database and admin enquiry history remain available.
+
+## Phase 12: Contact And Enquiry System (Historical Plan)
 
 ### Objective
 

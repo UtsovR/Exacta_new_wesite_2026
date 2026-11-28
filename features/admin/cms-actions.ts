@@ -133,7 +133,6 @@ function revalidateCmsPaths() {
   revalidatePath("/");
   revalidatePath("/about");
   revalidatePath("/directors-desk");
-  revalidatePath("/team");
   revalidatePath("/work");
   revalidatePath("/case-studies");
   revalidatePath("/services");

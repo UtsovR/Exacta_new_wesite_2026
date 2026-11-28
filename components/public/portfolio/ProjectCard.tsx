@@ -5,10 +5,9 @@ import { PortfolioMediaFrame } from "./PortfolioMediaFrame";
 
 export type ProjectCardProps = {
   project: PortfolioProject;
-  variant?: "featured" | "standard";
 };
 
-export function ProjectCard({ project, variant = "standard" }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const mediaAsset =
     project.videoPreview?.approved && project.videoPreview.src
       ? project.videoPreview
@@ -16,7 +15,7 @@ export function ProjectCard({ project, variant = "standard" }: ProjectCardProps)
 
   return (
     <article
-      className={`portfolio-card portfolio-card--${variant}`}
+      className="portfolio-card"
       data-categories={project.categories.join(" ")}
       data-project-card
       data-project-slug={project.slug}

@@ -26,6 +26,5 @@ export {
   createServiceItemListJsonLd,
   createSitewideJsonLd,
   createStaticPageBreadcrumbJsonLd,
-  createTeamPeopleJsonLd,
   type JsonLdGraph
 } from "./json-ld";

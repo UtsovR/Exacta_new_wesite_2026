@@ -1,5 +1,5 @@
-import { FeedbackForm } from "@/components/forms";
-import { TestimonialCard } from "@/components/public";
+import { FeedbackForm } from "@/components/forms/FeedbackForm";
+import { TestimonialCard } from "@/components/public/TestimonialCard";
 import { StarRating } from "@/components/ui";
 import { JsonLd } from "@/components/seo";
 import {

@@ -224,7 +224,7 @@ try {
       return {
         filterCount: document.querySelectorAll("[data-category-filter]").length,
         projectCards: document.querySelectorAll("[data-project-card]").length,
-        featuredCards: document.querySelectorAll(".portfolio-card--featured").length,
+        featuredColumn: getComputedStyle(document.querySelector("[data-project-card]")).gridColumnStart,
         noOverflow: document.documentElement.scrollWidth <= window.innerWidth,
         links,
         hasVideoPendingNote: body.includes("Muted video preview pending approval"),
@@ -242,6 +242,7 @@ try {
     desktopClient,
     `(() => ({
       activeFilter: document.querySelector('[data-category-filter="meta-ads"]')?.getAttribute("aria-pressed"),
+      featuredColumn: getComputedStyle(document.querySelector("[data-project-card]")).gridColumnStart,
       projectCards: document.querySelectorAll("[data-project-card]").length,
       slugs: Array.from(document.querySelectorAll("[data-project-card]")).map((card) => card.getAttribute("data-project-slug")),
       countText: document.querySelector(".portfolio-explorer__count")?.innerText
@@ -297,11 +298,12 @@ try {
   const assertions = {
     portfolioGrid:
       workInitial.projectCards === 4 &&
-      workInitial.featuredCards >= 1 &&
+      workInitial.featuredColumn === "span 2" &&
       workInitial.filterCount === 10 &&
       workInitial.links.length === 4,
     filtersWork:
       filtered.activeFilter === "true" &&
+      filtered.featuredColumn === "span 2" &&
       filtered.projectCards === 1 &&
       filtered.slugs.includes("monthly-content-campaign") &&
       filtered.countText.includes("1 approved project"),

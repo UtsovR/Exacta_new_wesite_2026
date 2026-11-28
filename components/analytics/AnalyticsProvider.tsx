@@ -2,17 +2,12 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import type { ReactNode } from "react";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   getAnalyticsConfig,
   trackAnalyticsEvent,
   type AnalyticsEventName
 } from "@/lib/analytics";
-
-type AnalyticsProviderProps = {
-  children?: ReactNode;
-};
 
 const consentStorageKey = "exacta:analytics-consent";
 const analyticsScriptStrategy = "lazyOnload";
@@ -37,7 +32,7 @@ function getLinkEventName(href: string): AnalyticsEventName | undefined {
   return undefined;
 }
 
-function AnalyticsRuntime({ children }: AnalyticsProviderProps) {
+function AnalyticsRuntime() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const config = useMemo(() => getAnalyticsConfig(), []);
@@ -241,15 +236,14 @@ function AnalyticsRuntime({ children }: AnalyticsProviderProps) {
         </>
       ) : null}
 
-      {children}
     </>
   );
 }
 
-export function AnalyticsProvider({ children }: AnalyticsProviderProps) {
+export function AnalyticsProvider() {
   return (
-    <Suspense fallback={children}>
-      <AnalyticsRuntime>{children}</AnalyticsRuntime>
+    <Suspense fallback={null}>
+      <AnalyticsRuntime />
     </Suspense>
   );
 }

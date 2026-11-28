@@ -81,7 +81,6 @@ export function HomeMotionShell({ children }: HomeMotionShellProps) {
           ".home-process-step",
           ".home-work__grid .home-project-card",
           ".home-why__benefits article",
-          ".home-team-card",
           ".home-director__portrait",
           ".home-director__message",
           ".home-feedback-card",
@@ -108,26 +107,6 @@ export function HomeMotionShell({ children }: HomeMotionShellProps) {
           ease: "power3.out",
           scale: 0.96,
           y: 32
-        });
-
-        gsap.from(gsap.utils.toArray<HTMLElement>(".home-hero-visual__chip", root), {
-          autoAlpha: 0,
-          clearProps: "all",
-          delay: 0.25,
-          duration: 0.55,
-          ease: "back.out(1.4)",
-          stagger: 0.08,
-          y: 14
-        });
-
-        gsap.from(gsap.utils.toArray<HTMLElement>(".home-hero-visual__ribbons span", root), {
-          clearProps: "all",
-          delay: 0.36,
-          duration: 0.8,
-          ease: "power3.out",
-          scaleX: 0,
-          stagger: 0.08,
-          transformOrigin: "left center"
         });
 
         ScrollTrigger.batch(revealTargets, {

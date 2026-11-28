@@ -160,16 +160,20 @@ async function evaluate(client, expression) {
     returnByValue: true
   });
 
+  if (result.exceptionDetails) {
+    throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
+  }
   return result.result.value;
 }
 
-async function waitForEvent(client, eventName, attempts = 100) {
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
+async function waitForEvent(client, eventName, pagePath) {
+  const pathCheck = pagePath ? ` && event.payload.page_path === ${JSON.stringify(pagePath)}` : "";
+  for (let attempt = 0; attempt < 250; attempt += 1) {
     const found = await evaluate(
       client,
       `Boolean(window.__exactaAnalyticsEvents?.some((event) => event.name === ${JSON.stringify(
         eventName
-      )}))`
+      )}${pathCheck}))`
     );
 
     if (found) {
@@ -179,7 +183,7 @@ async function waitForEvent(client, eventName, attempts = 100) {
     await new Promise((resolve) => setTimeout(resolve, 120));
   }
 
-  return false;
+  throw new Error(`Timed out waiting for ${eventName} on ${pagePath ?? "the current page"}.`);
 }
 
 async function collectEvents(client, bucket) {
@@ -284,7 +288,7 @@ try {
       providerFile.includes("portfolio_interaction") &&
       providerFile.includes("video_engagement"),
     conversionCoverage:
-      enquiryFormFile.includes("enquiry_submit_success") &&
+      enquiryFormFile.includes("whatsapp_click") &&
       feedbackFormFile.includes("feedback_submit_success") &&
       eventsFile.includes("generate_lead") &&
       eventsFile.includes("submit_review") &&
@@ -373,9 +377,8 @@ try {
     client,
     `document.querySelector('a[href="/get-in-touch"]')?.click()`
   );
-  await waitForDocumentComplete(client);
-  await new Promise((resolve) => setTimeout(resolve, 900));
   await waitForEvent(client, "get_in_touch_click");
+  await waitForEvent(client, "page_view", "/get-in-touch");
   await collectEvents(client, observedEvents);
 
   await evaluate(
@@ -405,13 +408,11 @@ try {
       consent.checked = true;
       consent.dispatchEvent(new Event("change", { bubbles: true }));
 
-      const honeypot = document.querySelector('[name="website"]');
-      honeypot.value = "honeypot-success";
+      window.open = () => null;
       document.querySelector("[data-enquiry-submit]").click();
     })()`
   );
-  await waitForStatus(client, "[data-enquiry-status]");
-  await waitForEvent(client, "enquiry_submit_success");
+  await waitForEvent(client, "whatsapp_click");
   await collectEvents(client, observedEvents);
 
   await navigate(client, "/feedback");
@@ -526,7 +527,6 @@ try {
     "page_view",
     "get_in_touch_click",
     "form_start",
-    "enquiry_submit_success",
     "feedback_submit_success",
     "service_page_view",
     "portfolio_interaction",
@@ -545,6 +545,9 @@ try {
     requiredEventsTracked: requiredEvents.every((eventName) =>
       finalState.eventNames.includes(eventName)
     ),
+    enquiryHandoffTracked: observedEvents.some(({ name, payload }) =>
+      name === "whatsapp_click" && payload.form_type === "enquiry"
+    ) && !finalState.eventNames.includes("enquiry_submit_success"),
     sensitiveDataExcluded:
       finalState.noSensitiveValues &&
       !finalState.payloadKeys.some((key) =>

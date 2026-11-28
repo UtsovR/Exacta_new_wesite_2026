@@ -181,7 +181,7 @@ async function auditSourceSecurity() {
     adminFeedbackActions,
     adminCmsActions,
     mediaActions,
-    enquiryActions,
+    enquiryForm,
     feedbackActions,
     turnstileSource,
     cloudinarySigning,
@@ -199,7 +199,7 @@ async function auditSourceSecurity() {
     readText("features/admin/feedback-actions.ts"),
     readText("features/admin/cms-actions.ts"),
     readText("features/admin/media-actions.ts"),
-    readText("features/enquiries/actions.ts"),
+    readText("components/forms/EnquiryForm.tsx"),
     readText("features/feedback/actions.ts"),
     readText("features/enquiries/turnstile.ts"),
     readText("lib/cloudinary/signing.ts"),
@@ -384,21 +384,9 @@ async function auditSourceSecurity() {
     "Remote media URLs must be HTTPS-only."
   );
 
-  assertContains(
-    enquiryActions,
-    "checkMemoryRateLimit(`enquiry:",
-    "Public enquiry submissions must be rate limited."
-  );
-  assertContains(
-    enquiryActions,
-    "data.honeypot",
-    "Public enquiry submissions must include honeypot handling."
-  );
-  assertContains(
-    enquiryActions,
-    "verifyTurnstileToken",
-    "Public enquiry submissions must verify Turnstile when configured."
-  );
+  assertContains(enquiryForm, "event.preventDefault()", "Enquiries must prevent native submission.");
+  assert(!/useActionState|submitEnquiry|sessionStorage|turnstile/i.test(enquiryForm),
+    "The WhatsApp enquiry form must not use server actions, browser storage or Turnstile.");
   assertContains(
     feedbackActions,
     "checkMemoryRateLimit(`feedback:",

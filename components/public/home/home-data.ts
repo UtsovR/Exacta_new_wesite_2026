@@ -6,7 +6,6 @@ export const homeLinks = {
   feedback: "/feedback",
   getInTouch: getInTouchHref,
   process: "/process",
-  team: "/team",
   work: "/work"
 };
 
@@ -238,25 +237,6 @@ export const benefits = [
   "Ongoing reporting and support"
 ];
 
-export const teamMembers = [
-  {
-    expertise: "Frontend, backend, integrations and deployment planning.",
-    name: "Utsov Roy",
-    role: "Technical Head"
-  },
-  {
-    expertise: "Social strategy, content calendars, campaigns and platform growth.",
-    name: "Drish Chakraborty",
-    role: "Social Media Head"
-  },
-  {
-    expertise:
-      "Visual storytelling, on-location production, cinematography and precision-led post-production.",
-    name: "Sujoy Halder",
-    role: "Videographer & Editor"
-  }
-];
-
 export const clientTestimonials = [
   {
     business: "Aarohan Retail",
@@ -294,7 +274,6 @@ export const missingHomepageContent = [
   "Final SEO-focused homepage headline and keyword direction",
   "Verified project, client, campaign and website metrics",
   "Approved portfolio covers, case studies and result data",
-  "Professional team and director photographs",
   "Director's final message and signature asset",
   "Official office address, phone number, email and map embed",
   "Final Exacta logo files and social media profile URLs"
