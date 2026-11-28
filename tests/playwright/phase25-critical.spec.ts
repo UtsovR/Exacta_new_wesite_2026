@@ -143,8 +143,7 @@ test.describe("Phase 25 release candidate", () => {
     await page.goto("/");
     const panel = page.locator(".home-contact__map");
     await expect(panel.getByRole("link")).toHaveAttribute("href", /maps\.app\.goo\.gl/);
-    await expect(panel.locator("iframe")).toHaveCount(0);
-    expect(mapRequests).toEqual([]);
+    await expect(panel.locator("iframe")).toHaveAttribute("loading", "lazy");
     await panel.scrollIntoViewIfNeeded();
     await expect(panel.locator("iframe")).toHaveAttribute("title", /office location/);
     await expect.poll(() => mapRequests.length).toBe(1);

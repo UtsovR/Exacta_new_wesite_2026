@@ -5,6 +5,7 @@ import { ArrowRight, Quote } from "@/components/ui/icons";
 import { FinalPageCta, PageHero, PlaceholderNotice } from "@/components/public/internal";
 import { JsonLd } from "@/components/seo";
 import { directorProfile } from "@/features/public-content";
+import { DirectorMessageText } from "@/components/public/DirectorMessageText";
 import {
   createDirectorPersonJsonLd,
   createPageMetadata,
@@ -24,7 +25,6 @@ export default function DirectorsDeskPage() {
         id="json-ld-directors-desk"
       />
       <PageHero
-        badge="Director message pending"
         eyebrow="Director's Desk"
         title={directorProfile.name}
       >
@@ -37,7 +37,7 @@ export default function DirectorsDeskPage() {
         <div className="internal-feature__copy">
           <Quote aria-hidden="true" />
           <h2>A message from leadership.</h2>
-          <p>{directorProfile.message}</p>
+          <DirectorMessageText />
           <ActionLink href="/about" trailingIcon={<ArrowRight />} variant="secondary">
             About Exacta
           </ActionLink>
@@ -45,7 +45,6 @@ export default function DirectorsDeskPage() {
       </section>
       <PlaceholderNotice
         items={[
-          "Final director's message",
           "Signature image, if available",
           "Leadership introduction"
         ]}

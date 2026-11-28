@@ -278,9 +278,31 @@ export const teamMembers = [
   }
 ];
 
+export const directorMessageParagraphs = [
+  [
+    { text: "By " },
+    { text: "Building Visibility", strong: true },
+    { text: ", manoeuvring through " },
+    { text: "Generation of Leads", strong: true },
+    { text: " and catapulting business through " },
+    { text: "Driving Sales", strong: true },
+    { text: ", we at Exacta Web Solution are committed to making " },
+    { text: "Your Vision", strong: true },
+    { text: ", a " },
+    { text: "Digital Success", strong: true },
+    { text: '. Ever since its inception, our mission has always been ' },
+    { text: '"Customer First"', strong: true },
+    { text: ", thereby providing exemplary services in the field of Digital Marketing. What makes us special is our flexibility in providing customized packages for each client and an outcome which has earned us the loyalty of our esteemed patrons. Our Team includes young professionals who never compromise on the ethics and integrity of the business deals, by demonstrating contemporary skill expertise and executing flawless outcomes of assigned projects. We are passionate about Employee Centricity and strongly believe that our staff are our assets. We give them an environment which is conducive to learning and self development by inspiring them to the best that they can be" }
+  ],
+  [
+    { text: "I thank each team member of our Team for representing our brand effectively and judiciously and to all our Clients who have entrusted upon us, the august task to convert their dreams into a perfect reality" }
+  ]
+];
+
 export const directorProfile = {
-  message:
-    "Director's message to be provided. This section will communicate Exacta's commitment to client success, creativity, innovation, quality service and long-term relationships.",
+  message: directorMessageParagraphs
+    .map((paragraph) => paragraph.map((part) => part.text).join(""))
+    .join("\n\n"),
   name: "Priyanka Arya",
   role: "Director"
 };
