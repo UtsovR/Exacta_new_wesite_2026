@@ -40,9 +40,9 @@ This roadmap tracks the final production brief separately from the historical ph
 ### 3. Frontend performance optimisation
 
 - [x] Obtain owner approval for Phase 3.
-- [ ] Compare route-level JavaScript, CSS, hydration, long tasks and third-party costs with the Phase 1 baseline.
-- [ ] Defer nonessential work and separate route-specific assets where measurements support a change.
-- [ ] Retest the same routes, browser profiles and conditions. Record transfer and lab timing changes.
+- [x] Compare route-level JavaScript, CSS, hydration, long tasks and third-party costs with the Phase 1 baseline and the matching Next.js control.
+- [x] Separate route-specific assets, defer offscreen hero playback and portfolio images, and stabilise the mobile hero during font loading.
+- [x] Retest all eight routes on mobile and desktop. The final 20 Lighthouse runs, production build and browser regression checks are recorded in the [Phase 3 verification](../docs/performance-report.md#final-phase-3-verification). Mobile LCP on five routes remains above the release target.
 
 ### 4. Image, video and font optimisation
 

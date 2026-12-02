@@ -91,24 +91,6 @@ export function HomeMotionShell({ children }: HomeMotionShellProps) {
             gsap.utils.toArray<HTMLElement>(selector, root)
           );
 
-        gsap.from(gsap.utils.toArray<HTMLElement>(".home-hero__content > *", root), {
-          autoAlpha: 0,
-          clearProps: "all",
-          duration: 0.7,
-          ease: "power3.out",
-          stagger: 0.08,
-          y: 24
-        });
-
-        gsap.from(gsap.utils.toArray<HTMLElement>(".home-hero-visual__screen", root), {
-          autoAlpha: 0,
-          clearProps: "all",
-          duration: 0.9,
-          ease: "power3.out",
-          scale: 0.96,
-          y: 32
-        });
-
         ScrollTrigger.batch(revealTargets, {
           once: true,
           onEnter: (batch) => {

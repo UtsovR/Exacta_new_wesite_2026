@@ -43,7 +43,7 @@ export function MainNavigation() {
         Skip to content
       </a>
       <nav aria-label="Main navigation" className="public-nav">
-        <BrandMark />
+        <BrandMark priority />
         <div className="public-nav__links" aria-label="Primary">
           {primaryNavigation.map((item) => {
             if (item.href === "/services") {

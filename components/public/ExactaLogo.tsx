@@ -14,7 +14,8 @@ export function ExactaLogo({
       alt="Exacta Web Solution"
       className={cn("exacta-logo", className)}
       placeholder="empty"
-      priority={priority}
+      fetchPriority={priority ? "high" : undefined}
+      loading={priority ? "eager" : "lazy"}
       sizes="(min-width: 48rem) 150px, 120px"
       src={logo}
     />

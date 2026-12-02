@@ -6,12 +6,14 @@ export type BrandMarkProps = {
   className?: string;
   compact?: boolean;
   inverted?: boolean;
+  priority?: boolean;
 };
 
 export function BrandMark({
   className,
   compact = false,
-  inverted = false
+  inverted = false,
+  priority = false
 }: BrandMarkProps) {
   return (
     <Link
@@ -25,7 +27,7 @@ export function BrandMark({
       href="/"
       prefetch={false}
     >
-      <ExactaLogo priority />
+      <ExactaLogo priority={priority} />
     </Link>
   );
 }

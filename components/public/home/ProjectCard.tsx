@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { ActionLink, Badge } from "@/components/ui";
 import { ArrowRight } from "@/components/ui/icons";
-import contentCampaignImage from "@/image_assets/content-campaign.webp";
-import promotionalAssetImage from "@/image_assets/vid.webp";
+import contentCampaignImage from "@/image_assets/monthly-content-campaign.webp";
+import promotionalAssetImage from "@/image_assets/promotional-asset-suite.webp";
 import websiteDevelopmentImage from "@/image_assets/web.webp";
 import type { selectedWork } from "./home-data";
 
@@ -37,7 +37,6 @@ export function ProjectCard({ project }: { project: Project }) {
           <Image
             alt={approvedMedia.alt}
             fill
-            priority={project.title === "Website transformation case study"}
             sizes={
               project.title === "Website transformation case study"
                 ? "(min-width: 80rem) 76rem, calc(100vw - 2rem)"

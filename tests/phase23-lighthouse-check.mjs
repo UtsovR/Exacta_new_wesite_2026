@@ -60,7 +60,7 @@ function runLighthouse(route) {
       "/c",
       "npx.cmd",
       "-y",
-      "lighthouse@latest",
+      "lighthouse@13.0.1",
       `${appOrigin}${route}`,
       "--only-categories=performance,accessibility,best-practices,seo",
       "--chrome-flags=--headless=new --no-sandbox",
